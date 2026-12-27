@@ -1,8 +1,8 @@
 # Virtual try-on experiment report
 
-**Updated 25 December 2026** · Workspace `D:\Milad\Training\FLUX2`
+**Updated 27 December 2026** · Workspace `D:\Milad\Training\FLUX2`
 
-The project tests whether a local image-editing model can put a traditional outfit on a person while preserving the person’s face, pose, and background. On the shared **20-pair female-only test set**, the Face L1 follow-up achieved the lowest LPIPS (**0.3032**, step 400). The standard female-only run retained the lowest FID (**56.51**, step 800).
+The project tests whether a local image-editing model can put a traditional outfit on a person while preserving the person’s face, pose, and background. On the shared **20-pair female-only test set**, Face L1 achieved the lowest LPIPS (**0.3032**, step 400), and the standard female-only run achieved the lowest FID (**56.51**, step 800). The ArcFace follow-up improved its held-out one-step identity loss, while face similarity on fully generated images peaked early and finished close to the frozen base.
 
 ## 1. Dataset and preprocessing
 
@@ -10,7 +10,7 @@ The source dataset contains **152 triplets** after four `v2` targets were exclud
 
 We standardized all three images to **768 × 1024 pixels**. The preparation script applies EXIF orientation, preserves aspect ratio, and pads the canvas so full-length skirts, feet, and headgear stay in frame. Garment images use white padding, and person and target images use gray. `resolution` controls the target size and `control_resolution` controls the reference size. Both use the same dimensions, with fixed-size batches and bucketing disabled. The resolution balances visible garment detail with the cost of processing three images per example. [Female-only dataset config](data/prepared-768x1024-female/train.toml) · [Preparation and training manual](TRAINING_MANUAL.md)
 
-We recorded metadata for all **108 person images** and **90 garment images**. Person IDs 001–100 and garment IDs 001–064 are labeled female. Higher IDs in each collection are labeled male. Garment metadata also records `puffy_lower_part`. It marks 54 female garments as puffy and records the ten exceptions as 006, 007, 009, 017, 020, 033, 054, 055, 056, and 057. [Person metadata](data/persons.json) · [Garment metadata](data/garments.json)
+We recorded metadata for all **108 person images** and **90 garment images**. Person IDs 001–083 and garment IDs 001–064 are labeled female. Higher IDs in each collection are labeled male. Person IDs 084–100 were labeled female until 27 December 2026, so the initial, `prompts2`, and `prompts3` runs used women’s captions for some of these men. The source manifest and shared split are corrected. The female-only runs contain none of these people. Garment metadata also records `puffy_lower_part`. It marks 54 female garments as puffy and records the ten exceptions as 006, 007, 009, 017, 020, 033, 054, 055, 056, and 057. [Person metadata](data/persons.json) · [Garment metadata](data/garments.json)
 
 ## 2. Architecture and training decisions
 
@@ -46,6 +46,7 @@ The initial smoke measurement was about **15 seconds per optimizer step** at thi
 | `prompts3` | 129 / — / 20 | Reversed the puffiness rule. Women’s captions added the instruction for garments outside the ten-ID exception list. Reused the image latents and rebuilt the caption embeddings for the corrected prompts. | Completed 1,000 updates with 10 checkpoints. |
 | Female-only | 76 / — / 20 | Filtered to triplets whose person **and** garment are labeled female. Kept the matching `prompts3` captions and chose a new grouped split. Started with a fresh LoRA and resumed from the 500-step training state for 500 more updates. | Completed 1,000 updates with 10 checkpoints. Evaluated all checkpoints on 20 test pairs. |
 | Female-only Face L1 | 76 / — / 20 | Added a decoded face-crop loss at eligible noise levels. Started with a fresh LoRA and resumed from step 800 for 200 more updates. | Completed 1,000 updates. Evaluated all 10 checkpoints on the five previews and the full 20-pair test. |
+| Female-only Face L1 + ArcFace | 76 / — / 20 | Added a frozen face-embedding loss alongside RGB L1 to supervise identity directly. Trained a fresh rank-16 LoRA on the same captions and split. | Completed 1,000 updates and evaluated the frozen base and all 10 checkpoints on the full 20-pair test. |
 
 The female-only filter retained **100 of 152** triplets. Four of those 100 crossed the new split boundary and were left out. Training contains 22 person IDs and 42 garment IDs. Testing contains seven person IDs and 15 garment IDs, with zero person or garment ID overlap with training. The test set retains all six eligible `prompts3` test pairs for a matched comparison later. Both training caches were reused after verifying identical prepared image bytes and caption text. [Initial train index](data/prepared-768x1024/train-index.csv) · [Prompts3 test index](data/prepared-768x1024-prompts3/test-index.csv) · [Female-only source manifest](data/dataset-female.json) · [Female-only split plan](configs/female-test.json) · [Excluded pairs](data/prepared-768x1024-female/excluded-cross-split.csv)
 
@@ -209,3 +210,71 @@ The three rows are outside the five previews. They show the two largest LPIPS im
 For each row, we detected the face on the ground truth and applied the same padded square to the source reference and every output. The crops show changes in face appearance and scarf framing across checkpoints. They are a qualitative check on these three cases.
 
 ![Target-aligned face crops for the same three test pairs](eval/tryon-r16-768x1024-female-face-l1/test-metrics/face-crops-comparison.jpg)
+
+## 7. Female-only Face L1 + ArcFace results
+
+### What changed from Face L1
+
+The previous run supervised the RGB pixels in a face crop. This experiment added ArcFace R50 cosine distance to supervise identity features alongside pixel appearance. It used the same `prompts3` captions, cached FLUX.2 inputs, **76 training triplets**, and **20 test pairs**. The test pairs cover seven people and 15 garments, with zero person or garment ID overlap with training. The experiment trained a fresh rank-16 LoRA from the frozen base for **1,000 updates**, with a checkpoint every 100 updates and the optimizer and schedule in Section 2. [Run configuration](runs/tryon-r16-768x1024-female-face-l1-arcface/train-config.toml) · [Invocation](runs/tryon-r16-768x1024-female-face-l1-arcface/invocation.json) · [Test index](data/prepared-768x1024-female/test-index.csv)
+
+At noise fractions `t ≤ 0.5`, the trainer estimates the clean latent as `z_t - t * v_pred` and decodes it once. It adds **0.05 × RGB face L1** and **0.01 × ArcFace cosine distance** to the latent velocity MSE. YuNet supplies a padded face box and five landmarks on the ground-truth target. We cache its alignment and embedding and apply that same alignment to the decoded prediction. The frozen VAE decoder and ArcFace network pass gradients back to the LoRA. At higher noise fractions, the objective uses velocity MSE alone. The fixed alignment keeps the embedding comparison in the target frame, and the low-noise gate keeps supervision on cleaner reconstructions. [Training code](scripts/train_face_l1.py) · [Target embedding cache](scripts/prepare_arcface_targets.py) · [Training manual](TRAINING_MANUAL.md#face-l1-plus-arcface)
+
+### Training losses and held-out reconstruction
+
+Both face terms were active on **155 of 1,000 updates**. Across all updates, their weighted contributions averaged **0.000597** for RGB L1 and **0.000309** for ArcFace. On eligible updates, raw ArcFace distance averaged **0.210** in steps 1–200 and **0.189** in steps 801–1,000. The sampled cases and noise levels vary across these training windows. [Per-update training losses](runs/tryon-r16-768x1024-female-face-l1-arcface/face-loss.csv)
+
+For a controlled test, we replayed one denoising prediction at noise fractions **0.20 and 0.40** for every test pair. Each model saw the same noise draws, giving **40 probes per checkpoint**. Here, ArcFace distance compares the one-step decoded face to the **ground-truth target**. The fully generated image evaluation below compares the generated face to the **input person**. [Held-out probe protocol](eval/tryon-r16-768x1024-female-face-l1-arcface/test-metrics/loss-probe/test/protocol.json) · [All checkpoint losses](eval/tryon-r16-768x1024-female-face-l1-arcface/test-metrics/loss-metrics.csv)
+
+| Checkpoint | Total loss ↓ | Flow MSE ↓ | One-step face L1 ↓ | One-step ArcFace distance ↓ |
+| --- | ---: | ---: | ---: | ---: |
+| Frozen base | 0.569728 | 0.564759 | 0.069146 | 0.151179 |
+| 100 | 0.562857 | 0.557961 | 0.068043 | 0.149409 |
+| 200 | 0.560734 | 0.555890 | 0.067683 | 0.145967 |
+| 300 | 0.558045 | 0.553231 | 0.067011 | 0.146389 |
+| 400 | 0.557123 | 0.552343 | 0.066934 | 0.143286 |
+| 500 | 0.555781 | 0.551017 | 0.066823 | 0.142319 |
+| 600 | 0.554821 | 0.550061 | 0.066642 | 0.142710 |
+| 700 | 0.553381 | 0.548644 | 0.066844 | 0.139523 |
+| 800 | 0.553827 | 0.549110 | 0.066891 | **0.137210** |
+| 900 | 0.552534 | 0.547775 | 0.066948 | 0.141224 |
+| 1,000 | **0.552345** | **0.547634** | **0.066507** | 0.138562 |
+
+### Full 20-pair test
+
+We generated 200 images across the ten checkpoints and reused the 20 frozen-base renders. All models used the same references, captions, and per-case seeds as the preceding female-only runs, at **768 × 1024**, **50 denoising steps**, and **CFG 4.0**. Rendered face L1 is RGB error inside the ground-truth face box, so it also responds to changes in face position, lighting, and nearby scarf pixels. ArcFace similarity compares independently aligned generated and input faces. All 20 faces were scored at every checkpoint. [Inference protocol](eval/tryon-r16-768x1024-female-face-l1-arcface/test-metrics/renders/protocol.json) · [Combined metrics](eval/tryon-r16-768x1024-female-face-l1-arcface/test-metrics/all-metrics.csv) · [Identity evaluator](scripts/evaluate_face_identity.py)
+
+| Checkpoint | FID ↓ | LPIPS ↓ | Rendered face L1 ↓ | ArcFace similarity ↑ |
+| --- | ---: | ---: | ---: | ---: |
+| Frozen base | 67.60 | 0.3301 | 0.4553 | 0.6086 |
+| 100 | 61.71 | **0.3142** | **0.3786** | 0.6715 |
+| 200 | 58.98 | 0.3607 | 0.4085 | **0.6946** |
+| 300 | **58.85** | 0.3387 | 0.4283 | 0.5555 |
+| 400 | 90.72 | 0.3737 | 0.5035 | 0.5462 |
+| 500 | 76.99 | 0.3613 | 0.5006 | 0.5886 |
+| 600 | 65.77 | 0.3374 | 0.4738 | 0.5789 |
+| 700 | 63.24 | 0.3205 | 0.4491 | 0.5586 |
+| 800 | 60.15 | 0.3319 | 0.4417 | 0.5985 |
+| 900 | 60.92 | 0.3614 | 0.5568 | 0.5113 |
+| 1,000 | 74.08 | 0.3584 | 0.4325 | 0.6115 |
+
+### Comparison with the preceding runs
+
+| Run | Best FID ↓ | Best LPIPS ↓ | Mean FID ↓ | Mean LPIPS ↓ | Mean rendered face L1 ↓ | Mean ArcFace similarity ↑ |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Standard female-only | **56.51** at 800 | 0.3051 at 800 | 62.17 | 0.3279 | 0.3979 | 0.6226 |
+| Face L1 | 56.67 at 200 | **0.3032** at 400 | **60.47** | **0.3223** | **0.3913** | **0.6458** |
+| Face L1 + ArcFace | 58.85 at 300 | 0.3142 at 100 | 67.14 | 0.3458 | 0.4573 | 0.5915 |
+
+Each mean covers the ten checkpoints from step 100 through 1,000. We scored the saved standard-run renders with the same YuNet crop and ArcFace embedding procedure. Face L1 improved average face metrics and lowered FID at every checkpoint relative to the frozen base. The standard step 800 remained the strongest overall checkpoint, with the lowest FID and rendered face L1 (**0.3331**) and LPIPS within **0.002** of the best observed value. [Standard image metrics](eval/tryon-r16-768x1024-female/test-metrics/metrics.csv) · [Face L1 image metrics](eval/tryon-r16-768x1024-female-face-l1/test-metrics/metrics.csv) · [Face metrics and detection coverage](eval/tryon-r16-768x1024-female-face-l1-arcface/test-metrics/identity-metrics.csv)
+
+The extra identity term improved one-step reconstruction through the end of training. On finished images it improved mean identity similarity over the matched Face L1 checkpoint at steps **100 and 200**. Face L1 scored higher at the other eight matched checkpoints. At step 1,000, the ArcFace run’s one-step identity loss had fallen from **0.1512 to 0.1386**, while its finished-image similarity was **0.6115** against the frozen base’s **0.6086**. Both FID and LPIPS at that checkpoint were worse than the frozen base. These results describe three runs on 20 pairs from seven people, so the small score differences are sensitive to case selection. [Paired similarity comparison](eval/tryon-r16-768x1024-female-face-l1-arcface/test-metrics/paired-identity.csv) · [Per-case scores](eval/tryon-r16-768x1024-female-face-l1-arcface/test-metrics/per-case-identity.csv)
+
+### Face and full-body comparisons
+
+The grids use the same case order and show the input, ground truth, frozen base, and ten checkpoints. At step 100, ArcFace preserves a smile and hairline closer to the input on `081-077-056`, where similarity rises from **0.419** with Face L1 to **0.777**. At step 400 on `076-021-050`, the generated eye and forehead appearance differs more from the input, and similarity falls from **0.695** to **0.218**. The full-body grids also show changes in garment silhouette, headgear, and pose.
+
+| Run | Face grid | Full-body grid |
+| --- | --- | --- |
+| Standard female-only | [20 test pairs](eval/tryon-r16-768x1024-female/test-metrics/checkpoint-face-grid.png) | [20 test pairs](eval/tryon-r16-768x1024-female/test-metrics/checkpoint-full-body-grid.png) |
+| Face L1 | [20 test pairs](eval/tryon-r16-768x1024-female-face-l1/test-metrics/checkpoint-face-grid.png) | [20 test pairs](eval/tryon-r16-768x1024-female-face-l1/test-metrics/checkpoint-full-body-grid.png) |
+| Face L1 + ArcFace | [20 test pairs](eval/tryon-r16-768x1024-female-face-l1-arcface/test-metrics/checkpoint-face-grid.png) | [20 test pairs](eval/tryon-r16-768x1024-female-face-l1-arcface/test-metrics/checkpoint-full-body-grid.png) |

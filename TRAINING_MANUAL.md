@@ -64,13 +64,13 @@ FLUX2/
 
 The source photos are in `D:\Milad\TryOnData\ours-mahalli`. The input `data/dataset.json` is an array of rows with `target`, `person`, `garment`, and `caption`. Its 152 rows exclude the four `v2` outputs. Use the caption from each row for training and evaluation.
 
-Person IDs 001–100 use this base instruction.
+Person IDs 001–083 are women and use this base instruction.
 
 > Dress the woman in image 1 in the traditional outfit from image 2. Keep her hair fully covered with a hijab, her arms covered to the wrists, and her legs covered to the ankles. Preserve her face, pose, and background.
 
 For women’s garments, insert “Give the dress a slightly puffy silhouette from the waist down.” after the first sentence. Garment IDs 006, 007, 009, 017, 020, 033, 054, 055, 056, and 057 use the base instruction above.
 
-Person IDs 101 and above use this instruction.
+Person IDs 084–108 are men and use this instruction.
 
 > Dress the man in image 1 in the garment shown in image 2. Preserve the man's identity, face, pose, and background.
 
@@ -83,7 +83,7 @@ The manifest uses the corrected target filenames below. Both files match the per
 
 Review the source images and targets for identity, pose, framing, and garment correspondence. In particular, `083-079-009.png`, `118-091-065.png`, and `150-105-084.png` have person and target images with different aspect ratios. Correct any mispaired images in the source manifest before splitting. If different person files show the same person, pass a JSON file to `--identity-aliases`. For example, `{"042": "012"}` groups files `042` and `012` under one identity. Use `--garment-aliases` for duplicate views of the same physical garment.
 
-The corrected prompt experiment uses **129 train and 20 test triplets**. There are **43 training identities and 10 test identities**, with **71 training garments and 12 test garments**. The person and garment IDs are disjoint between splits. The split holds out two men's triplets and keeps eleven in training. The test case list in `configs/prompts2-test.json` defines the held-out people and garments. Three triplets have just one held-out reference and go into `excluded-cross-split.csv`. The source manifest retains all 152 rows.
+The corrected prompt experiment uses **129 train and 20 test triplets**. There are **43 training identities and 10 test identities**, with **71 training garments and 12 test garments**. The person and garment IDs are disjoint between splits. The split holds out 14 men's triplets and keeps 36 in training. Its saved captions predate a label correction, so 12 of those test captions and 25 of those training captions still use the women's instruction for persons 084–100. The test case list in `configs/prompts2-test.json` defines the held-out people and garments. Three triplets have just one held-out reference and go into `excluded-cross-split.csv`. The source manifest retains all 152 rows.
 
 Five test cases are shown during training. Score the other fifteen separately if the previews are used for checkpoint selection. The first experiment's prepared data and metric CSVs are in their original run directories.
 
