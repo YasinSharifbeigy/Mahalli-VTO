@@ -1,0 +1,4 @@
+model,n_pairs,fid,mean_lpips_alex,median_lpips_alex,lpips_delta_vs_base,lpips_wins,lpips_ties,lpips_losses
+base,4,186.18638087,0.33753536,0.33829841,0.00000000,0,4,0
+initial-step700,4,81.65733434,0.28017339,0.29942729,-0.05736196,3,0,1
+prompts3-step300,4,75.37318103,0.28118426,0.32382527,-0.05635110,4,0,0

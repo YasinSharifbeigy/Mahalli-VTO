@@ -1,0 +1,2 @@
+split,experiment,global_step,local_step,run,case_id,identity_id,noise_seed,noise_fraction,face_l1
+train,female,800,300,tryon-r16-768x1024-female-to600,001-001-001,001,7879187992276566481,0.3,0.05509053170681

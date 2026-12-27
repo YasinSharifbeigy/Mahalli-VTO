@@ -1,0 +1,2 @@
+split,global_step,reference,n_cases,n_people,face_l1_delta,n_cases_improved,person_bootstrap_95_low,person_bootstrap_95_high
+train,800,female,1,1,-0.0018810592591762543,1,,

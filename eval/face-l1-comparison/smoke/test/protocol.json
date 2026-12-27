@@ -1,0 +1,76 @@
+{
+  "split": "test",
+  "seed": 42,
+  "noise_fractions": [
+    0.3
+  ],
+  "dit": {
+    "path": "D:/Milad/Training/FLUX2/models/flux-2-klein-base-4b.safetensors",
+    "size": 7751105712,
+    "mtime_ns": 1796046954774157500
+  },
+  "vae": {
+    "path": "D:/Milad/Training/FLUX2/models/ae.safetensors",
+    "size": 336211292,
+    "mtime_ns": 1796046755212136300
+  },
+  "models": [
+    {
+      "experiment": "base",
+      "step": 0,
+      "adapter": null
+    },
+    {
+      "experiment": "female",
+      "step": 800,
+      "adapter": {
+        "path": "D:/Milad/Training/FLUX2/runs/tryon-r16-768x1024-female-to600/tryon-r16-768x1024-female-to600-step00000300.safetensors",
+        "size": 46233216,
+        "mtime_ns": 1797244014151218400
+      }
+    },
+    {
+      "experiment": "face-l1",
+      "step": 800,
+      "adapter": {
+        "path": "D:/Milad/Training/FLUX2/runs/tryon-r16-768x1024-female-face-l1/tryon-r16-768x1024-female-face-l1-step00000800.safetensors",
+        "size": 46233224,
+        "mtime_ns": 1797371451815997800
+      }
+    }
+  ],
+  "skipped_missing_face": [],
+  "cases": [
+    {
+      "case_id": "016-042-064",
+      "identity_id": "042",
+      "garment_id": "064",
+      "face": {
+        "image_path": "D:/Milad/Training/FLUX2/data/prepared-768x1024-female/images/target/016-042-064.png",
+        "sha256": "25705f2b7a430d5449321015127d6da578c811a37efa55b1bcdc613f713957a2",
+        "size": [
+          768,
+          1024
+        ],
+        "box": [
+          320,
+          35,
+          450,
+          165
+        ],
+        "confidence": 0.9361,
+        "candidates": 1
+      },
+      "latents": {
+        "path": "D:/Milad/Training/FLUX2/eval/face-l1-comparison/inputs/8db1b63f69d00cba/016-042-064_0768x1024_f2k4b.safetensors",
+        "size": 4719000,
+        "mtime_ns": 1798209026146745100
+      },
+      "text": {
+        "path": "D:/Milad/Training/FLUX2/eval/face-l1-comparison/inputs/8db1b63f69d00cba/016-042-064_f2k4b_te.safetensors",
+        "size": 7864832,
+        "mtime_ns": 1798209056836281100
+      }
+    }
+  ]
+}

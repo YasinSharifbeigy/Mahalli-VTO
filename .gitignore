@@ -1,0 +1,63 @@
+# Python environments, bytecode, and caches
+/.venv/
+/venv/
+/env/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.cache/
+
+# Local dependencies, model weights, and training state
+/tools/musubi-tuner/
+/models/
+/data/**/cache/
+/eval/face-l1-comparison/inputs/
+*-state/
+*.safetensors
+*.ckpt
+*.pt
+*.pth
+*.bin
+*.onnx
+*.gguf
+
+# Raw inputs, samples, and renders
+/data/**/images/
+*.[pP][nN][gG]
+*.[jJ][pP][gG]
+*.[jJ][pP][eE][gG]
+*.[wW][eE][bB][pP]
+*.[gG][iI][fF]
+*.[bB][mM][pP]
+*.[tT][iI][fF]
+*.[tT][iI][fF][fF]
+*.[sS][vV][gG]
+*.[hH][eE][iI][cC]
+*.[hH][eE][iI][fF]
+*.[aA][vV][iI][fF]
+
+# Comparison grids and contact sheets embedded in the report
+!/eval/**/checkpoint-face-grid.png
+!/eval/**/checkpoint-full-body-grid.png
+!/eval/tryon-r16-768x1024-female/test-metrics/comparison.jpg
+!/eval/tryon-r16-768x1024-female-face-l1/test-metrics/comparison.jpg
+!/eval/tryon-r16-768x1024-female-face-l1/test-metrics/face-crops-comparison.jpg
+!/eval/tryon-r16-768x1024-prompts3/preview-metrics/comparison.jpg
+!/eval/tryon-r16-768x1024-prompts3/shared-holdout/comparison.jpg
+
+# Local credentials, logs, locks, and conversation exports
+/.agents/
+/.aws/
+/.codex/
+.env
+.env.*
+*.log
+*.lock
+*.tmp
+.grid-*/
+/Windows-Codex-chat.md
+Thumbs.db
+Desktop.ini

@@ -1,0 +1,2 @@
+split,experiment,global_step,local_step,run,case_id,identity_id,noise_seed,noise_fraction,face_l1
+test,base,0,0,base,016-042-064,042,13220586014927576799,0.3,0.07195408642292023

@@ -1,0 +1,4 @@
+split,experiment,global_step,n_cases,n_people,n_probes,mean_face_l1,delta_vs_base
+train,base,0,1,1,1,0.05504416674375534,0.0
+train,female,800,1,1,1,0.05509053170681,4.636496305465698e-05
+train,face-l1,800,1,1,1,0.05320947244763374,-0.0018346942961215973

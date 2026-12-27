@@ -1,0 +1,72 @@
+[
+  {
+    "case_id": "080-077-027",
+    "ground_truth": "D:/Milad/Training/FLUX2/data/prepared-768x1024-prompts3/images/target/080-077-027.png",
+    "control_image_path": [
+      "D:/Milad/Training/FLUX2/data/prepared-768x1024-prompts3/images/person/077.png",
+      "D:/Milad/Training/FLUX2/data/prepared-768x1024-prompts3/images/garment/027.png"
+    ],
+    "prompt": "Dress the woman in image 1 in the traditional outfit from image 2. Give the dress a slightly puffy silhouette from the waist down. Keep her hair fully covered with a hijab, her arms covered to the wrists, and her legs covered to the ankles. Preserve her face, pose, and background.",
+    "seed": 42080,
+    "width": 768,
+    "height": 1024,
+    "sample_steps": 50,
+    "guidance_scale": 4.0
+  },
+  {
+    "case_id": "044-072-027",
+    "ground_truth": "D:/Milad/Training/FLUX2/data/prepared-768x1024-prompts3/images/target/044-072-027.png",
+    "control_image_path": [
+      "D:/Milad/Training/FLUX2/data/prepared-768x1024-prompts3/images/person/072.png",
+      "D:/Milad/Training/FLUX2/data/prepared-768x1024-prompts3/images/garment/027.png"
+    ],
+    "prompt": "Dress the woman in image 1 in the traditional outfit from image 2. Give the dress a slightly puffy silhouette from the waist down. Keep her hair fully covered with a hijab, her arms covered to the wrists, and her legs covered to the ankles. Preserve her face, pose, and background.",
+    "seed": 42044,
+    "width": 768,
+    "height": 1024,
+    "sample_steps": 50,
+    "guidance_scale": 4.0
+  },
+  {
+    "case_id": "109-087-072",
+    "ground_truth": "D:/Milad/Training/FLUX2/data/prepared-768x1024-prompts3/images/target/109-087-072.png",
+    "control_image_path": [
+      "D:/Milad/Training/FLUX2/data/prepared-768x1024-prompts3/images/person/087.png",
+      "D:/Milad/Training/FLUX2/data/prepared-768x1024-prompts3/images/garment/072.png"
+    ],
+    "prompt": "Dress the woman in image 1 in the traditional outfit from image 2. Give the dress a slightly puffy silhouette from the waist down. Keep her hair fully covered with a hijab, her arms covered to the wrists, and her legs covered to the ankles. Preserve her face, pose, and background.",
+    "seed": 42109,
+    "width": 768,
+    "height": 1024,
+    "sample_steps": 50,
+    "guidance_scale": 4.0
+  },
+  {
+    "case_id": "106-085-069",
+    "ground_truth": "D:/Milad/Training/FLUX2/data/prepared-768x1024-prompts3/images/target/106-085-069.png",
+    "control_image_path": [
+      "D:/Milad/Training/FLUX2/data/prepared-768x1024-prompts3/images/person/085.png",
+      "D:/Milad/Training/FLUX2/data/prepared-768x1024-prompts3/images/garment/069.png"
+    ],
+    "prompt": "Dress the woman in image 1 in the traditional outfit from image 2. Give the dress a slightly puffy silhouette from the waist down. Keep her hair fully covered with a hijab, her arms covered to the wrists, and her legs covered to the ankles. Preserve her face, pose, and background.",
+    "seed": 42106,
+    "width": 768,
+    "height": 1024,
+    "sample_steps": 50,
+    "guidance_scale": 4.0
+  },
+  {
+    "case_id": "137-099-082",
+    "ground_truth": "D:/Milad/Training/FLUX2/data/prepared-768x1024-prompts3/images/target/137-099-082.png",
+    "control_image_path": [
+      "D:/Milad/Training/FLUX2/data/prepared-768x1024-prompts3/images/person/099.png",
+      "D:/Milad/Training/FLUX2/data/prepared-768x1024-prompts3/images/garment/082.png"
+    ],
+    "prompt": "Dress the woman in image 1 in the traditional outfit from image 2. Give the dress a slightly puffy silhouette from the waist down. Keep her hair fully covered with a hijab, her arms covered to the wrists, and her legs covered to the ankles. Preserve her face, pose, and background.",
+    "seed": 42137,
+    "width": 768,
+    "height": 1024,
+    "sample_steps": 50,
+    "guidance_scale": 4.0
+  }
+]

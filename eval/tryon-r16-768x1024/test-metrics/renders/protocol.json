@@ -1,0 +1,350 @@
+{
+  "cases": [
+    {
+      "case_id": "016-042-064",
+      "ground_truth": "D:/Milad/Training/FLUX2/data/prepared-768x1024-female/images/target/016-042-064.png",
+      "control_image_path": [
+        "D:/Milad/Training/FLUX2/data/prepared-768x1024-female/images/person/042.png",
+        "D:/Milad/Training/FLUX2/data/prepared-768x1024-female/images/garment/064.png"
+      ],
+      "prompt": "Dress the woman in image 1 in the traditional outfit from image 2. Give the dress a slightly puffy silhouette from the waist down. Keep her hair fully covered with a hijab, her arms covered to the wrists, and her legs covered to the ankles. Preserve her face, pose, and background.",
+      "seed": 42016,
+      "width": 768,
+      "height": 1024,
+      "sample_steps": 50,
+      "guidance_scale": 4.0
+    },
+    {
+      "case_id": "017-042-047",
+      "ground_truth": "D:/Milad/Training/FLUX2/data/prepared-768x1024-female/images/target/017-042-047.png",
+      "control_image_path": [
+        "D:/Milad/Training/FLUX2/data/prepared-768x1024-female/images/person/042.png",
+        "D:/Milad/Training/FLUX2/data/prepared-768x1024-female/images/garment/047.png"
+      ],
+      "prompt": "Dress the woman in image 1 in the traditional outfit from image 2. Give the dress a slightly puffy silhouette from the waist down. Keep her hair fully covered with a hijab, her arms covered to the wrists, and her legs covered to the ankles. Preserve her face, pose, and background.",
+      "seed": 42017,
+      "width": 768,
+      "height": 1024,
+      "sample_steps": 50,
+      "guidance_scale": 4.0
+    },
+    {
+      "case_id": "018-042-042",
+      "ground_truth": "D:/Milad/Training/FLUX2/data/prepared-768x1024-female/images/target/018-042-042.png",
+      "control_image_path": [
+        "D:/Milad/Training/FLUX2/data/prepared-768x1024-female/images/person/042.png",
+        "D:/Milad/Training/FLUX2/data/prepared-768x1024-female/images/garment/042.png"
+      ],
+      "prompt": "Dress the woman in image 1 in the traditional outfit from image 2. Give the dress a slightly puffy silhouette from the waist down. Keep her hair fully covered with a hijab, her arms covered to the wrists, and her legs covered to the ankles. Preserve her face, pose, and background.",
+      "seed": 42018,
+      "width": 768,
+      "height": 1024,
+      "sample_steps": 50,
+      "guidance_scale": 4.0
+    },
+    {
+      "case_id": "019-042-015",
+      "ground_truth": "D:/Milad/Training/FLUX2/data/prepared-768x1024-female/images/target/019-042-015.png",
+      "control_image_path": [
+        "D:/Milad/Training/FLUX2/data/prepared-768x1024-female/images/person/042.png",
+        "D:/Milad/Training/FLUX2/data/prepared-768x1024-female/images/garment/015.png"
+      ],
+      "prompt": "Dress the woman in image 1 in the traditional outfit from image 2. Give the dress a slightly puffy silhouette from the waist down. Keep her hair fully covered with a hijab, her arms covered to the wrists, and her legs covered to the ankles. Preserve her face, pose, and background.",
+      "seed": 42019,
+      "width": 768,
+      "height": 1024,
+      "sample_steps": 50,
+      "guidance_scale": 4.0
+    },
+    {
+      "case_id": "020-042-006",
+      "ground_truth": "D:/Milad/Training/FLUX2/data/prepared-768x1024-female/images/target/020-042-006.png",
+      "control_image_path": [
+        "D:/Milad/Training/FLUX2/data/prepared-768x1024-female/images/person/042.png",
+        "D:/Milad/Training/FLUX2/data/prepared-768x1024-female/images/garment/006.png"
+      ],
+      "prompt": "Dress the woman in image 1 in the traditional outfit from image 2. Keep her hair fully covered with a hijab, her arms covered to the wrists, and her legs covered to the ankles. Preserve her face, pose, and background.",
+      "seed": 42020,
+      "width": 768,
+      "height": 1024,
+      "sample_steps": 50,
+      "guidance_scale": 4.0
+    },
+    {
+      "case_id": "044-072-027",
+      "ground_truth": "D:/Milad/Training/FLUX2/data/prepared-768x1024-female/images/target/044-072-027.png",
+      "control_image_path": [
+        "D:/Milad/Training/FLUX2/data/prepared-768x1024-female/images/person/072.png",
+        "D:/Milad/Training/FLUX2/data/prepared-768x1024-female/images/garment/027.png"
+      ],
+      "prompt": "Dress the woman in image 1 in the traditional outfit from image 2. Give the dress a slightly puffy silhouette from the waist down. Keep her hair fully covered with a hijab, her arms covered to the wrists, and her legs covered to the ankles. Preserve her face, pose, and background.",
+      "seed": 42044,
+      "width": 768,
+      "height": 1024,
+      "sample_steps": 50,
+      "guidance_scale": 4.0
+    },
+    {
+      "case_id": "045-072-030",
+      "ground_truth": "D:/Milad/Training/FLUX2/data/prepared-768x1024-female/images/target/045-072-030.png",
+      "control_image_path": [
+        "D:/Milad/Training/FLUX2/data/prepared-768x1024-female/images/person/072.png",
+        "D:/Milad/Training/FLUX2/data/prepared-768x1024-female/images/garment/030.png"
+      ],
+      "prompt": "Dress the woman in image 1 in the traditional outfit from image 2. Give the dress a slightly puffy silhouette from the waist down. Keep her hair fully covered with a hijab, her arms covered to the wrists, and her legs covered to the ankles. Preserve her face, pose, and background.",
+      "seed": 42045,
+      "width": 768,
+      "height": 1024,
+      "sample_steps": 50,
+      "guidance_scale": 4.0
+    },
+    {
+      "case_id": "046-072-037",
+      "ground_truth": "D:/Milad/Training/FLUX2/data/prepared-768x1024-female/images/target/046-072-037.png",
+      "control_image_path": [
+        "D:/Milad/Training/FLUX2/data/prepared-768x1024-female/images/person/072.png",
+        "D:/Milad/Training/FLUX2/data/prepared-768x1024-female/images/garment/037.png"
+      ],
+      "prompt": "Dress the woman in image 1 in the traditional outfit from image 2. Give the dress a slightly puffy silhouette from the waist down. Keep her hair fully covered with a hijab, her arms covered to the wrists, and her legs covered to the ankles. Preserve her face, pose, and background.",
+      "seed": 42046,
+      "width": 768,
+      "height": 1024,
+      "sample_steps": 50,
+      "guidance_scale": 4.0
+    },
+    {
+      "case_id": "065-048-018",
+      "ground_truth": "D:/Milad/Training/FLUX2/data/prepared-768x1024-female/images/target/065-048-018.png",
+      "control_image_path": [
+        "D:/Milad/Training/FLUX2/data/prepared-768x1024-female/images/person/048.png",
+        "D:/Milad/Training/FLUX2/data/prepared-768x1024-female/images/garment/018.png"
+      ],
+      "prompt": "Dress the woman in image 1 in the traditional outfit from image 2. Give the dress a slightly puffy silhouette from the waist down. Keep her hair fully covered with a hijab, her arms covered to the wrists, and her legs covered to the ankles. Preserve her face, pose, and background.",
+      "seed": 42065,
+      "width": 768,
+      "height": 1024,
+      "sample_steps": 50,
+      "guidance_scale": 4.0
+    },
+    {
+      "case_id": "066-048-019",
+      "ground_truth": "D:/Milad/Training/FLUX2/data/prepared-768x1024-female/images/target/066-048-019.png",
+      "control_image_path": [
+        "D:/Milad/Training/FLUX2/data/prepared-768x1024-female/images/person/048.png",
+        "D:/Milad/Training/FLUX2/data/prepared-768x1024-female/images/garment/019.png"
+      ],
+      "prompt": "Dress the woman in image 1 in the traditional outfit from image 2. Give the dress a slightly puffy silhouette from the waist down. Keep her hair fully covered with a hijab, her arms covered to the wrists, and her legs covered to the ankles. Preserve her face, pose, and background.",
+      "seed": 42066,
+      "width": 768,
+      "height": 1024,
+      "sample_steps": 50,
+      "guidance_scale": 4.0
+    },
+    {
+      "case_id": "067-048-015",
+      "ground_truth": "D:/Milad/Training/FLUX2/data/prepared-768x1024-female/images/target/067-048-015.png",
+      "control_image_path": [
+        "D:/Milad/Training/FLUX2/data/prepared-768x1024-female/images/person/048.png",
+        "D:/Milad/Training/FLUX2/data/prepared-768x1024-female/images/garment/015.png"
+      ],
+      "prompt": "Dress the woman in image 1 in the traditional outfit from image 2. Give the dress a slightly puffy silhouette from the waist down. Keep her hair fully covered with a hijab, her arms covered to the wrists, and her legs covered to the ankles. Preserve her face, pose, and background.",
+      "seed": 42067,
+      "width": 768,
+      "height": 1024,
+      "sample_steps": 50,
+      "guidance_scale": 4.0
+    },
+    {
+      "case_id": "068-048-021",
+      "ground_truth": "D:/Milad/Training/FLUX2/data/prepared-768x1024-female/images/target/068-048-021.png",
+      "control_image_path": [
+        "D:/Milad/Training/FLUX2/data/prepared-768x1024-female/images/person/048.png",
+        "D:/Milad/Training/FLUX2/data/prepared-768x1024-female/images/garment/021.png"
+      ],
+      "prompt": "Dress the woman in image 1 in the traditional outfit from image 2. Give the dress a slightly puffy silhouette from the waist down. Keep her hair fully covered with a hijab, her arms covered to the wrists, and her legs covered to the ankles. Preserve her face, pose, and background.",
+      "seed": 42068,
+      "width": 768,
+      "height": 1024,
+      "sample_steps": 50,
+      "guidance_scale": 4.0
+    },
+    {
+      "case_id": "076-021-050",
+      "ground_truth": "D:/Milad/Training/FLUX2/data/prepared-768x1024-female/images/target/076-021-050.png",
+      "control_image_path": [
+        "D:/Milad/Training/FLUX2/data/prepared-768x1024-female/images/person/021.png",
+        "D:/Milad/Training/FLUX2/data/prepared-768x1024-female/images/garment/050.png"
+      ],
+      "prompt": "Dress the woman in image 1 in the traditional outfit from image 2. Give the dress a slightly puffy silhouette from the waist down. Keep her hair fully covered with a hijab, her arms covered to the wrists, and her legs covered to the ankles. Preserve her face, pose, and background.",
+      "seed": 42076,
+      "width": 768,
+      "height": 1024,
+      "sample_steps": 50,
+      "guidance_scale": 4.0
+    },
+    {
+      "case_id": "080-077-027",
+      "ground_truth": "D:/Milad/Training/FLUX2/data/prepared-768x1024-female/images/target/080-077-027.png",
+      "control_image_path": [
+        "D:/Milad/Training/FLUX2/data/prepared-768x1024-female/images/person/077.png",
+        "D:/Milad/Training/FLUX2/data/prepared-768x1024-female/images/garment/027.png"
+      ],
+      "prompt": "Dress the woman in image 1 in the traditional outfit from image 2. Give the dress a slightly puffy silhouette from the waist down. Keep her hair fully covered with a hijab, her arms covered to the wrists, and her legs covered to the ankles. Preserve her face, pose, and background.",
+      "seed": 42080,
+      "width": 768,
+      "height": 1024,
+      "sample_steps": 50,
+      "guidance_scale": 4.0
+    },
+    {
+      "case_id": "081-077-056",
+      "ground_truth": "D:/Milad/Training/FLUX2/data/prepared-768x1024-female/images/target/081-077-056.png",
+      "control_image_path": [
+        "D:/Milad/Training/FLUX2/data/prepared-768x1024-female/images/person/077.png",
+        "D:/Milad/Training/FLUX2/data/prepared-768x1024-female/images/garment/056.png"
+      ],
+      "prompt": "Dress the woman in image 1 in the traditional outfit from image 2. Keep her hair fully covered with a hijab, her arms covered to the wrists, and her legs covered to the ankles. Preserve her face, pose, and background.",
+      "seed": 42081,
+      "width": 768,
+      "height": 1024,
+      "sample_steps": 50,
+      "guidance_scale": 4.0
+    },
+    {
+      "case_id": "082-077-039",
+      "ground_truth": "D:/Milad/Training/FLUX2/data/prepared-768x1024-female/images/target/082-077-039.png",
+      "control_image_path": [
+        "D:/Milad/Training/FLUX2/data/prepared-768x1024-female/images/person/077.png",
+        "D:/Milad/Training/FLUX2/data/prepared-768x1024-female/images/garment/039.png"
+      ],
+      "prompt": "Dress the woman in image 1 in the traditional outfit from image 2. Give the dress a slightly puffy silhouette from the waist down. Keep her hair fully covered with a hijab, her arms covered to the wrists, and her legs covered to the ankles. Preserve her face, pose, and background.",
+      "seed": 42082,
+      "width": 768,
+      "height": 1024,
+      "sample_steps": 50,
+      "guidance_scale": 4.0
+    },
+    {
+      "case_id": "086-081-007",
+      "ground_truth": "D:/Milad/Training/FLUX2/data/prepared-768x1024-female/images/target/086-081-007.png",
+      "control_image_path": [
+        "D:/Milad/Training/FLUX2/data/prepared-768x1024-female/images/person/081.png",
+        "D:/Milad/Training/FLUX2/data/prepared-768x1024-female/images/garment/007.png"
+      ],
+      "prompt": "Dress the woman in image 1 in the traditional outfit from image 2. Keep her hair fully covered with a hijab, her arms covered to the wrists, and her legs covered to the ankles. Preserve her face, pose, and background.",
+      "seed": 42086,
+      "width": 768,
+      "height": 1024,
+      "sample_steps": 50,
+      "guidance_scale": 4.0
+    },
+    {
+      "case_id": "087-081-015",
+      "ground_truth": "D:/Milad/Training/FLUX2/data/prepared-768x1024-female/images/target/087-081-015.png",
+      "control_image_path": [
+        "D:/Milad/Training/FLUX2/data/prepared-768x1024-female/images/person/081.png",
+        "D:/Milad/Training/FLUX2/data/prepared-768x1024-female/images/garment/015.png"
+      ],
+      "prompt": "Dress the woman in image 1 in the traditional outfit from image 2. Give the dress a slightly puffy silhouette from the waist down. Keep her hair fully covered with a hijab, her arms covered to the wrists, and her legs covered to the ankles. Preserve her face, pose, and background.",
+      "seed": 42087,
+      "width": 768,
+      "height": 1024,
+      "sample_steps": 50,
+      "guidance_scale": 4.0
+    },
+    {
+      "case_id": "088-081-064",
+      "ground_truth": "D:/Milad/Training/FLUX2/data/prepared-768x1024-female/images/target/088-081-064.png",
+      "control_image_path": [
+        "D:/Milad/Training/FLUX2/data/prepared-768x1024-female/images/person/081.png",
+        "D:/Milad/Training/FLUX2/data/prepared-768x1024-female/images/garment/064.png"
+      ],
+      "prompt": "Dress the woman in image 1 in the traditional outfit from image 2. Give the dress a slightly puffy silhouette from the waist down. Keep her hair fully covered with a hijab, her arms covered to the wrists, and her legs covered to the ankles. Preserve her face, pose, and background.",
+      "seed": 42088,
+      "width": 768,
+      "height": 1024,
+      "sample_steps": 50,
+      "guidance_scale": 4.0
+    },
+    {
+      "case_id": "097-030-021",
+      "ground_truth": "D:/Milad/Training/FLUX2/data/prepared-768x1024-female/images/target/097-030-021.png",
+      "control_image_path": [
+        "D:/Milad/Training/FLUX2/data/prepared-768x1024-female/images/person/030.png",
+        "D:/Milad/Training/FLUX2/data/prepared-768x1024-female/images/garment/021.png"
+      ],
+      "prompt": "Dress the woman in image 1 in the traditional outfit from image 2. Give the dress a slightly puffy silhouette from the waist down. Keep her hair fully covered with a hijab, her arms covered to the wrists, and her legs covered to the ankles. Preserve her face, pose, and background.",
+      "seed": 42097,
+      "width": 768,
+      "height": 1024,
+      "sample_steps": 50,
+      "guidance_scale": 4.0
+    }
+  ],
+  "input_sha256": {
+    "D:/Milad/Training/FLUX2/data/prepared-768x1024-female/images/garment/006.png": "ade2fa8aea8bc0b90ed4b586b5529c32c3e58c4dd66fba265e60b973d3395794",
+    "D:/Milad/Training/FLUX2/data/prepared-768x1024-female/images/garment/007.png": "266b34d628b3b678e8473cfdb740e8af9bcb037092f963ace1c2806d5a3c3af4",
+    "D:/Milad/Training/FLUX2/data/prepared-768x1024-female/images/garment/015.png": "f25e344c0fafa21f499532134f0eb42bd3ce533a13b0cf19011ce460bf1bb438",
+    "D:/Milad/Training/FLUX2/data/prepared-768x1024-female/images/garment/018.png": "c8b01b1d3abfbc58f37bab901ed49c9bc413845bd02349614b4fda90bb8e03cf",
+    "D:/Milad/Training/FLUX2/data/prepared-768x1024-female/images/garment/019.png": "ce31c60aa03fb8fac039a6b652812e98688a240d8412c3ebb06b72d49f6ed214",
+    "D:/Milad/Training/FLUX2/data/prepared-768x1024-female/images/garment/021.png": "d26d707529377b2fc38631f19ebb1252f3b9295951766d88cb74c92da4be6edd",
+    "D:/Milad/Training/FLUX2/data/prepared-768x1024-female/images/garment/027.png": "26171ca0c09da0c602580a9feb30083443a2cbcaa09a3d0b8a39ad1a3374530a",
+    "D:/Milad/Training/FLUX2/data/prepared-768x1024-female/images/garment/030.png": "0735916f8dc0c490f2079f77c3a45f30c441ccdc55a0fa7e0a5935a6604cbd1a",
+    "D:/Milad/Training/FLUX2/data/prepared-768x1024-female/images/garment/037.png": "a2c55916c187371e9ff486cd11c6c26b9408f6cc53e37ff5d014fa701ea52139",
+    "D:/Milad/Training/FLUX2/data/prepared-768x1024-female/images/garment/039.png": "2fc2d08b034681380e9f69a816931e0a93fd8c1ae958006dbeeec092673af265",
+    "D:/Milad/Training/FLUX2/data/prepared-768x1024-female/images/garment/042.png": "ff131cb31bb9bf128bf9c0bf5f2eca37022dbee3feac1b7b674d9306925327e0",
+    "D:/Milad/Training/FLUX2/data/prepared-768x1024-female/images/garment/047.png": "5b46bbd29e7c73f67ddc9ef2695ce1093b1efe0d815cabb235f28e021c76ed14",
+    "D:/Milad/Training/FLUX2/data/prepared-768x1024-female/images/garment/050.png": "4680108ecb8577875d52d401dfd7533c2363062a9b0ebae687a812d1dc940b26",
+    "D:/Milad/Training/FLUX2/data/prepared-768x1024-female/images/garment/056.png": "fd91ede0466ec9ff8b41eaba729d1bdba5da889714ff2ecef47ccc0536fa7dc6",
+    "D:/Milad/Training/FLUX2/data/prepared-768x1024-female/images/garment/064.png": "bea6ee16c05b740c6844d5e7ab233b112ed04c322544b67223b01cb8131145fa",
+    "D:/Milad/Training/FLUX2/data/prepared-768x1024-female/images/person/021.png": "e4df98d31f9c54c33f125835b01c033ee0d55b27e0bbb7855b9049679c3b3c90",
+    "D:/Milad/Training/FLUX2/data/prepared-768x1024-female/images/person/030.png": "c85548ea90b9f6a320491b9cdfab4e217b78f434fd3f9b719f6b9125bd9d89f0",
+    "D:/Milad/Training/FLUX2/data/prepared-768x1024-female/images/person/042.png": "c1fae339af5acd43ac1f910ef80cdf10363c3ccffa8892f9bb9adc5b511de318",
+    "D:/Milad/Training/FLUX2/data/prepared-768x1024-female/images/person/048.png": "edee7b7019d51715eecfd27778003af214cfe01759661b7f0f835d01eabe3af9",
+    "D:/Milad/Training/FLUX2/data/prepared-768x1024-female/images/person/072.png": "ff5d23cc1ef32e3345743c761bebfab7af7a0b39d230e4750e58999fea6ef4e3",
+    "D:/Milad/Training/FLUX2/data/prepared-768x1024-female/images/person/077.png": "4a5011381ac2ba7021f75e49a35cca47c7362174f366ad161f54f704dc7615af",
+    "D:/Milad/Training/FLUX2/data/prepared-768x1024-female/images/person/081.png": "24c430dc9b5433fb7a2e6a9f16023020104b515841a33efb5b7fba4f87efa2fb",
+    "D:/Milad/Training/FLUX2/data/prepared-768x1024-female/images/target/016-042-064.png": "25705f2b7a430d5449321015127d6da578c811a37efa55b1bcdc613f713957a2",
+    "D:/Milad/Training/FLUX2/data/prepared-768x1024-female/images/target/017-042-047.png": "3804de4f84a1a18b0af5a5d9970e57c90044f9f969eabadbcb3e6abe9b97efea",
+    "D:/Milad/Training/FLUX2/data/prepared-768x1024-female/images/target/018-042-042.png": "0ae76b6ec6b396f1f33ea90be42588f0beca6e0f8c4878c53448779ebf970c2a",
+    "D:/Milad/Training/FLUX2/data/prepared-768x1024-female/images/target/019-042-015.png": "3cc1420a205b2fcfe3d85209d180e6a0bd227129f8f3f91c0fc60b86a7c5c1f4",
+    "D:/Milad/Training/FLUX2/data/prepared-768x1024-female/images/target/020-042-006.png": "16e0525e5e9cf158d4b17cbb6cb57492c0aaedbfb4ae3b78dc35f3165255b81c",
+    "D:/Milad/Training/FLUX2/data/prepared-768x1024-female/images/target/044-072-027.png": "79a93ae9fd66534e481780e2a7ad2c5910336c7f2b78ff6bdb4989ea26b4cae6",
+    "D:/Milad/Training/FLUX2/data/prepared-768x1024-female/images/target/045-072-030.png": "914397031a05be61f32d687546fe3cc01c0ca834f9729b9e6d694a84a8325d1d",
+    "D:/Milad/Training/FLUX2/data/prepared-768x1024-female/images/target/046-072-037.png": "4b26c9a9a8dd34f257dc983bc5838abb26a51e1b8942c2c24264d88900b96ea0",
+    "D:/Milad/Training/FLUX2/data/prepared-768x1024-female/images/target/065-048-018.png": "b7811ea8775e4dddeaf7283ea702b50fda8e50134762d466c4f4ef42583ef293",
+    "D:/Milad/Training/FLUX2/data/prepared-768x1024-female/images/target/066-048-019.png": "a7c89570e8dd0cdb2a53f204bb2b67ba6bc042ceb3c252d5e6be6f3371fbef43",
+    "D:/Milad/Training/FLUX2/data/prepared-768x1024-female/images/target/067-048-015.png": "9144be3b8253f26ad41662d242e20baaf75fa7b01a880601c5b49de9aa4eb6fa",
+    "D:/Milad/Training/FLUX2/data/prepared-768x1024-female/images/target/068-048-021.png": "5179e8f0b6c33a22ab64b0f36c5e51cdb6d476e40852c1532ec995115c5d01b9",
+    "D:/Milad/Training/FLUX2/data/prepared-768x1024-female/images/target/076-021-050.png": "a586200991e2f7d47ef7edb60fc7f2d68d02abe9d96281b2332e8694c3ec3e97",
+    "D:/Milad/Training/FLUX2/data/prepared-768x1024-female/images/target/080-077-027.png": "01b36565d9bf7d48539e3066ac1ae14f0ea26786e88afe009c28f4b56e4a91be",
+    "D:/Milad/Training/FLUX2/data/prepared-768x1024-female/images/target/081-077-056.png": "43e0f9b0b0f6367e6819d8ab831866b51ae4c6731804df6f05dcb76a7ed32879",
+    "D:/Milad/Training/FLUX2/data/prepared-768x1024-female/images/target/082-077-039.png": "229dda3b526f8d84c8bdfacc707bf4870b4a9e074e9e90dea87a5ea0a6495119",
+    "D:/Milad/Training/FLUX2/data/prepared-768x1024-female/images/target/086-081-007.png": "b78237459fe5d22009625096c579756b8b6dc6e0bd3fafd86034317aed95a364",
+    "D:/Milad/Training/FLUX2/data/prepared-768x1024-female/images/target/087-081-015.png": "3a432f0faad1c899222043684776c04013adf87af131857de14eb5c29d1a7edd",
+    "D:/Milad/Training/FLUX2/data/prepared-768x1024-female/images/target/088-081-064.png": "6b76c84d9a0fc17c29d7043ea46f2126527298e0cdfdaab4afbb99f80bb3c3db",
+    "D:/Milad/Training/FLUX2/data/prepared-768x1024-female/images/target/097-030-021.png": "5a826c605dd56d4318ae5d660486b9bc1cc0246f06f032b4a1bf234fbeb9c5f0"
+  },
+  "base_weights": [
+    {
+      "path": "D:\\Milad\\Training\\FLUX2\\models\\flux-2-klein-base-4b.safetensors",
+      "size": 7751105712,
+      "mtime_ns": 1796046954774157500
+    },
+    {
+      "path": "D:\\Milad\\Training\\FLUX2\\models\\ae.safetensors",
+      "size": 336211292,
+      "mtime_ns": 1796046755212136300
+    },
+    {
+      "path": "D:\\Milad\\Training\\FLUX2\\models\\text_encoder\\model-00001-of-00002.safetensors",
+      "size": 4967215360,
+      "mtime_ns": 1796046826929106200
+    }
+  ],
+  "model_version": "klein-base-4b",
+  "attention": "sdpa",
+  "scaled_fp8": true,
+  "blocks_to_swap": 0,
+  "lora_multiplier": 1.0
+}

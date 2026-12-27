@@ -1,0 +1,29 @@
+# Musubi Tuner v0.3.6. Paths and run-specific options come from train.ps1.
+model_version = "klein-base-4b"
+network_module = "networks.lora_flux_2"
+network_dim = 16
+network_alpha = 16
+
+mixed_precision = "bf16"
+save_precision = "bf16"
+fp8_base = true
+fp8_scaled = true
+sdpa = true
+gradient_checkpointing = true
+gradient_accumulation_steps = 1
+max_data_loader_n_workers = 0
+blocks_to_swap = 0
+
+timestep_sampling = "flux2_shift"
+weighting_scheme = "none"
+optimizer_type = "AdamW"
+optimizer_args = ["weight_decay=0.01"]
+max_grad_norm = 1.0
+learning_rate = 0.0001
+lr_scheduler = "constant_with_warmup"
+lr_warmup_steps = 50
+
+max_train_steps = 1000
+save_every_n_steps = 200
+save_state = true
+seed = 42

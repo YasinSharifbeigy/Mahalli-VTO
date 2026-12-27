@@ -1,0 +1,666 @@
+{
+  "split": "test",
+  "seed": 42,
+  "noise_fractions": [
+    0.2,
+    0.4
+  ],
+  "dit": {
+    "path": "D:/Milad/Training/FLUX2/models/flux-2-klein-base-4b.safetensors",
+    "size": 7751105712,
+    "mtime_ns": 1796046954774157500
+  },
+  "vae": {
+    "path": "D:/Milad/Training/FLUX2/models/ae.safetensors",
+    "size": 336211292,
+    "mtime_ns": 1796046755212136300
+  },
+  "models": [
+    {
+      "experiment": "base",
+      "step": 0,
+      "adapter": null
+    },
+    {
+      "experiment": "female",
+      "step": 800,
+      "adapter": {
+        "path": "D:/Milad/Training/FLUX2/runs/tryon-r16-768x1024-female-to600/tryon-r16-768x1024-female-to600-step00000300.safetensors",
+        "size": 46233216,
+        "mtime_ns": 1797244014151218400
+      }
+    },
+    {
+      "experiment": "face-l1",
+      "step": 800,
+      "adapter": {
+        "path": "D:/Milad/Training/FLUX2/runs/tryon-r16-768x1024-female-face-l1/tryon-r16-768x1024-female-face-l1-step00000800.safetensors",
+        "size": 46233224,
+        "mtime_ns": 1797371451815997800
+      }
+    }
+  ],
+  "skipped_missing_face": [],
+  "cases": [
+    {
+      "case_id": "016-042-064",
+      "identity_id": "042",
+      "garment_id": "064",
+      "face": {
+        "image_path": "D:/Milad/Training/FLUX2/data/prepared-768x1024-female/images/target/016-042-064.png",
+        "sha256": "25705f2b7a430d5449321015127d6da578c811a37efa55b1bcdc613f713957a2",
+        "size": [
+          768,
+          1024
+        ],
+        "box": [
+          320,
+          35,
+          450,
+          165
+        ],
+        "confidence": 0.9361,
+        "candidates": 1
+      },
+      "latents": {
+        "path": "D:/Milad/Training/FLUX2/eval/face-l1-comparison/inputs/8db1b63f69d00cba/016-042-064_0768x1024_f2k4b.safetensors",
+        "size": 4719000,
+        "mtime_ns": 1798209026146745100
+      },
+      "text": {
+        "path": "D:/Milad/Training/FLUX2/eval/face-l1-comparison/inputs/8db1b63f69d00cba/016-042-064_f2k4b_te.safetensors",
+        "size": 7864832,
+        "mtime_ns": 1798209056836281100
+      }
+    },
+    {
+      "case_id": "017-042-047",
+      "identity_id": "042",
+      "garment_id": "047",
+      "face": {
+        "image_path": "D:/Milad/Training/FLUX2/data/prepared-768x1024-female/images/target/017-042-047.png",
+        "sha256": "3804de4f84a1a18b0af5a5d9970e57c90044f9f969eabadbcb3e6abe9b97efea",
+        "size": [
+          768,
+          1024
+        ],
+        "box": [
+          329,
+          45,
+          454,
+          170
+        ],
+        "confidence": 0.9357,
+        "candidates": 1
+      },
+      "latents": {
+        "path": "D:/Milad/Training/FLUX2/eval/face-l1-comparison/inputs/8db1b63f69d00cba/017-042-047_0768x1024_f2k4b.safetensors",
+        "size": 4719000,
+        "mtime_ns": 1798209027107652800
+      },
+      "text": {
+        "path": "D:/Milad/Training/FLUX2/eval/face-l1-comparison/inputs/8db1b63f69d00cba/017-042-047_f2k4b_te.safetensors",
+        "size": 7864832,
+        "mtime_ns": 1798209056963280800
+      }
+    },
+    {
+      "case_id": "018-042-042",
+      "identity_id": "042",
+      "garment_id": "042",
+      "face": {
+        "image_path": "D:/Milad/Training/FLUX2/data/prepared-768x1024-female/images/target/018-042-042.png",
+        "sha256": "0ae76b6ec6b396f1f33ea90be42588f0beca6e0f8c4878c53448779ebf970c2a",
+        "size": [
+          768,
+          1024
+        ],
+        "box": [
+          329,
+          40,
+          454,
+          165
+        ],
+        "confidence": 0.934,
+        "candidates": 1
+      },
+      "latents": {
+        "path": "D:/Milad/Training/FLUX2/eval/face-l1-comparison/inputs/8db1b63f69d00cba/018-042-042_0768x1024_f2k4b.safetensors",
+        "size": 4719000,
+        "mtime_ns": 1798209028168201400
+      },
+      "text": {
+        "path": "D:/Milad/Training/FLUX2/eval/face-l1-comparison/inputs/8db1b63f69d00cba/018-042-042_f2k4b_te.safetensors",
+        "size": 7864832,
+        "mtime_ns": 1798209057090283600
+      }
+    },
+    {
+      "case_id": "019-042-015",
+      "identity_id": "042",
+      "garment_id": "015",
+      "face": {
+        "image_path": "D:/Milad/Training/FLUX2/data/prepared-768x1024-female/images/target/019-042-015.png",
+        "sha256": "3cc1420a205b2fcfe3d85209d180e6a0bd227129f8f3f91c0fc60b86a7c5c1f4",
+        "size": [
+          768,
+          1024
+        ],
+        "box": [
+          330,
+          39,
+          455,
+          164
+        ],
+        "confidence": 0.9289,
+        "candidates": 1
+      },
+      "latents": {
+        "path": "D:/Milad/Training/FLUX2/eval/face-l1-comparison/inputs/8db1b63f69d00cba/019-042-015_0768x1024_f2k4b.safetensors",
+        "size": 4719000,
+        "mtime_ns": 1798209029128801300
+      },
+      "text": {
+        "path": "D:/Milad/Training/FLUX2/eval/face-l1-comparison/inputs/8db1b63f69d00cba/019-042-015_f2k4b_te.safetensors",
+        "size": 7864832,
+        "mtime_ns": 1798209057217786300
+      }
+    },
+    {
+      "case_id": "020-042-006",
+      "identity_id": "042",
+      "garment_id": "006",
+      "face": {
+        "image_path": "D:/Milad/Training/FLUX2/data/prepared-768x1024-female/images/target/020-042-006.png",
+        "sha256": "16e0525e5e9cf158d4b17cbb6cb57492c0aaedbfb4ae3b78dc35f3165255b81c",
+        "size": [
+          768,
+          1024
+        ],
+        "box": [
+          324,
+          34,
+          454,
+          164
+        ],
+        "confidence": 0.9267,
+        "candidates": 1
+      },
+      "latents": {
+        "path": "D:/Milad/Training/FLUX2/eval/face-l1-comparison/inputs/8db1b63f69d00cba/020-042-006_0768x1024_f2k4b.safetensors",
+        "size": 4719000,
+        "mtime_ns": 1798209030189293200
+      },
+      "text": {
+        "path": "D:/Milad/Training/FLUX2/eval/face-l1-comparison/inputs/8db1b63f69d00cba/020-042-006_f2k4b_te.safetensors",
+        "size": 7864832,
+        "mtime_ns": 1798209057345289400
+      }
+    },
+    {
+      "case_id": "044-072-027",
+      "identity_id": "072",
+      "garment_id": "027",
+      "face": {
+        "image_path": "D:/Milad/Training/FLUX2/data/prepared-768x1024-female/images/target/044-072-027.png",
+        "sha256": "79a93ae9fd66534e481780e2a7ad2c5910336c7f2b78ff6bdb4989ea26b4cae6",
+        "size": [
+          768,
+          1024
+        ],
+        "box": [
+          306,
+          33,
+          433,
+          160
+        ],
+        "confidence": 0.931,
+        "candidates": 1
+      },
+      "latents": {
+        "path": "D:/Milad/Training/FLUX2/eval/face-l1-comparison/inputs/8db1b63f69d00cba/044-072-027_0768x1024_f2k4b.safetensors",
+        "size": 4719000,
+        "mtime_ns": 1798209031150771000
+      },
+      "text": {
+        "path": "D:/Milad/Training/FLUX2/eval/face-l1-comparison/inputs/8db1b63f69d00cba/044-072-027_f2k4b_te.safetensors",
+        "size": 7864832,
+        "mtime_ns": 1798209057471788700
+      }
+    },
+    {
+      "case_id": "045-072-030",
+      "identity_id": "072",
+      "garment_id": "030",
+      "face": {
+        "image_path": "D:/Milad/Training/FLUX2/data/prepared-768x1024-female/images/target/045-072-030.png",
+        "sha256": "914397031a05be61f32d687546fe3cc01c0ca834f9729b9e6d694a84a8325d1d",
+        "size": [
+          768,
+          1024
+        ],
+        "box": [
+          307,
+          36,
+          434,
+          163
+        ],
+        "confidence": 0.9264,
+        "candidates": 1
+      },
+      "latents": {
+        "path": "D:/Milad/Training/FLUX2/eval/face-l1-comparison/inputs/8db1b63f69d00cba/045-072-030_0768x1024_f2k4b.safetensors",
+        "size": 4719000,
+        "mtime_ns": 1798209032212301000
+      },
+      "text": {
+        "path": "D:/Milad/Training/FLUX2/eval/face-l1-comparison/inputs/8db1b63f69d00cba/045-072-030_f2k4b_te.safetensors",
+        "size": 7864832,
+        "mtime_ns": 1798209057599300800
+      }
+    },
+    {
+      "case_id": "046-072-037",
+      "identity_id": "072",
+      "garment_id": "037",
+      "face": {
+        "image_path": "D:/Milad/Training/FLUX2/data/prepared-768x1024-female/images/target/046-072-037.png",
+        "sha256": "4b26c9a9a8dd34f257dc983bc5838abb26a51e1b8942c2c24264d88900b96ea0",
+        "size": [
+          768,
+          1024
+        ],
+        "box": [
+          303,
+          37,
+          426,
+          160
+        ],
+        "confidence": 0.9345,
+        "candidates": 1
+      },
+      "latents": {
+        "path": "D:/Milad/Training/FLUX2/eval/face-l1-comparison/inputs/8db1b63f69d00cba/046-072-037_0768x1024_f2k4b.safetensors",
+        "size": 4719000,
+        "mtime_ns": 1798209033174314800
+      },
+      "text": {
+        "path": "D:/Milad/Training/FLUX2/eval/face-l1-comparison/inputs/8db1b63f69d00cba/046-072-037_f2k4b_te.safetensors",
+        "size": 7864832,
+        "mtime_ns": 1798209057726300800
+      }
+    },
+    {
+      "case_id": "065-048-018",
+      "identity_id": "048",
+      "garment_id": "018",
+      "face": {
+        "image_path": "D:/Milad/Training/FLUX2/data/prepared-768x1024-female/images/target/065-048-018.png",
+        "sha256": "b7811ea8775e4dddeaf7283ea702b50fda8e50134762d466c4f4ef42583ef293",
+        "size": [
+          768,
+          1024
+        ],
+        "box": [
+          315,
+          23,
+          458,
+          166
+        ],
+        "confidence": 0.9327,
+        "candidates": 1
+      },
+      "latents": {
+        "path": "D:/Milad/Training/FLUX2/eval/face-l1-comparison/inputs/8db1b63f69d00cba/065-048-018_0768x1024_f2k4b.safetensors",
+        "size": 4719000,
+        "mtime_ns": 1798209034235844900
+      },
+      "text": {
+        "path": "D:/Milad/Training/FLUX2/eval/face-l1-comparison/inputs/8db1b63f69d00cba/065-048-018_f2k4b_te.safetensors",
+        "size": 7864832,
+        "mtime_ns": 1798209057852801000
+      }
+    },
+    {
+      "case_id": "066-048-019",
+      "identity_id": "048",
+      "garment_id": "019",
+      "face": {
+        "image_path": "D:/Milad/Training/FLUX2/data/prepared-768x1024-female/images/target/066-048-019.png",
+        "sha256": "a7c89570e8dd0cdb2a53f204bb2b67ba6bc042ceb3c252d5e6be6f3371fbef43",
+        "size": [
+          768,
+          1024
+        ],
+        "box": [
+          316,
+          28,
+          450,
+          162
+        ],
+        "confidence": 0.9221,
+        "candidates": 1
+      },
+      "latents": {
+        "path": "D:/Milad/Training/FLUX2/eval/face-l1-comparison/inputs/8db1b63f69d00cba/066-048-019_0768x1024_f2k4b.safetensors",
+        "size": 4719000,
+        "mtime_ns": 1798209035195338200
+      },
+      "text": {
+        "path": "D:/Milad/Training/FLUX2/eval/face-l1-comparison/inputs/8db1b63f69d00cba/066-048-019_f2k4b_te.safetensors",
+        "size": 7864832,
+        "mtime_ns": 1798209057980300700
+      }
+    },
+    {
+      "case_id": "067-048-015",
+      "identity_id": "048",
+      "garment_id": "015",
+      "face": {
+        "image_path": "D:/Milad/Training/FLUX2/data/prepared-768x1024-female/images/target/067-048-015.png",
+        "sha256": "9144be3b8253f26ad41662d242e20baaf75fa7b01a880601c5b49de9aa4eb6fa",
+        "size": [
+          768,
+          1024
+        ],
+        "box": [
+          313,
+          19,
+          453,
+          159
+        ],
+        "confidence": 0.9314,
+        "candidates": 1
+      },
+      "latents": {
+        "path": "D:/Milad/Training/FLUX2/eval/face-l1-comparison/inputs/8db1b63f69d00cba/067-048-015_0768x1024_f2k4b.safetensors",
+        "size": 4719000,
+        "mtime_ns": 1798209036256647600
+      },
+      "text": {
+        "path": "D:/Milad/Training/FLUX2/eval/face-l1-comparison/inputs/8db1b63f69d00cba/067-048-015_f2k4b_te.safetensors",
+        "size": 7864832,
+        "mtime_ns": 1798209058107302300
+      }
+    },
+    {
+      "case_id": "068-048-021",
+      "identity_id": "048",
+      "garment_id": "021",
+      "face": {
+        "image_path": "D:/Milad/Training/FLUX2/data/prepared-768x1024-female/images/target/068-048-021.png",
+        "sha256": "5179e8f0b6c33a22ab64b0f36c5e51cdb6d476e40852c1532ec995115c5d01b9",
+        "size": [
+          768,
+          1024
+        ],
+        "box": [
+          314,
+          27,
+          447,
+          160
+        ],
+        "confidence": 0.9268,
+        "candidates": 1
+      },
+      "latents": {
+        "path": "D:/Milad/Training/FLUX2/eval/face-l1-comparison/inputs/8db1b63f69d00cba/068-048-021_0768x1024_f2k4b.safetensors",
+        "size": 4719000,
+        "mtime_ns": 1798209037216683600
+      },
+      "text": {
+        "path": "D:/Milad/Training/FLUX2/eval/face-l1-comparison/inputs/8db1b63f69d00cba/068-048-021_f2k4b_te.safetensors",
+        "size": 7864832,
+        "mtime_ns": 1798209058234312000
+      }
+    },
+    {
+      "case_id": "076-021-050",
+      "identity_id": "021",
+      "garment_id": "050",
+      "face": {
+        "image_path": "D:/Milad/Training/FLUX2/data/prepared-768x1024-female/images/target/076-021-050.png",
+        "sha256": "a586200991e2f7d47ef7edb60fc7f2d68d02abe9d96281b2332e8694c3ec3e97",
+        "size": [
+          768,
+          1024
+        ],
+        "box": [
+          294,
+          31,
+          431,
+          168
+        ],
+        "confidence": 0.9273,
+        "candidates": 1
+      },
+      "latents": {
+        "path": "D:/Milad/Training/FLUX2/eval/face-l1-comparison/inputs/8db1b63f69d00cba/076-021-050_0768x1024_f2k4b.safetensors",
+        "size": 4719000,
+        "mtime_ns": 1798209038278147000
+      },
+      "text": {
+        "path": "D:/Milad/Training/FLUX2/eval/face-l1-comparison/inputs/8db1b63f69d00cba/076-021-050_f2k4b_te.safetensors",
+        "size": 7864832,
+        "mtime_ns": 1798209058361312100
+      }
+    },
+    {
+      "case_id": "080-077-027",
+      "identity_id": "077",
+      "garment_id": "027",
+      "face": {
+        "image_path": "D:/Milad/Training/FLUX2/data/prepared-768x1024-female/images/target/080-077-027.png",
+        "sha256": "01b36565d9bf7d48539e3066ac1ae14f0ea26786e88afe009c28f4b56e4a91be",
+        "size": [
+          768,
+          1024
+        ],
+        "box": [
+          265,
+          36,
+          393,
+          164
+        ],
+        "confidence": 0.9411,
+        "candidates": 1
+      },
+      "latents": {
+        "path": "D:/Milad/Training/FLUX2/eval/face-l1-comparison/inputs/8db1b63f69d00cba/080-077-027_0768x1024_f2k4b.safetensors",
+        "size": 4719000,
+        "mtime_ns": 1798209039238890900
+      },
+      "text": {
+        "path": "D:/Milad/Training/FLUX2/eval/face-l1-comparison/inputs/8db1b63f69d00cba/080-077-027_f2k4b_te.safetensors",
+        "size": 7864832,
+        "mtime_ns": 1798209058488811800
+      }
+    },
+    {
+      "case_id": "081-077-056",
+      "identity_id": "077",
+      "garment_id": "056",
+      "face": {
+        "image_path": "D:/Milad/Training/FLUX2/data/prepared-768x1024-female/images/target/081-077-056.png",
+        "sha256": "43e0f9b0b0f6367e6819d8ab831866b51ae4c6731804df6f05dcb76a7ed32879",
+        "size": [
+          768,
+          1024
+        ],
+        "box": [
+          266,
+          36,
+          396,
+          166
+        ],
+        "confidence": 0.9398,
+        "candidates": 1
+      },
+      "latents": {
+        "path": "D:/Milad/Training/FLUX2/eval/face-l1-comparison/inputs/8db1b63f69d00cba/081-077-056_0768x1024_f2k4b.safetensors",
+        "size": 4719000,
+        "mtime_ns": 1798209040299817500
+      },
+      "text": {
+        "path": "D:/Milad/Training/FLUX2/eval/face-l1-comparison/inputs/8db1b63f69d00cba/081-077-056_f2k4b_te.safetensors",
+        "size": 7864832,
+        "mtime_ns": 1798209058615811400
+      }
+    },
+    {
+      "case_id": "082-077-039",
+      "identity_id": "077",
+      "garment_id": "039",
+      "face": {
+        "image_path": "D:/Milad/Training/FLUX2/data/prepared-768x1024-female/images/target/082-077-039.png",
+        "sha256": "229dda3b526f8d84c8bdfacc707bf4870b4a9e074e9e90dea87a5ea0a6495119",
+        "size": [
+          768,
+          1024
+        ],
+        "box": [
+          263,
+          37,
+          396,
+          170
+        ],
+        "confidence": 0.9497,
+        "candidates": 1
+      },
+      "latents": {
+        "path": "D:/Milad/Training/FLUX2/eval/face-l1-comparison/inputs/8db1b63f69d00cba/082-077-039_0768x1024_f2k4b.safetensors",
+        "size": 4719000,
+        "mtime_ns": 1798209041262236100
+      },
+      "text": {
+        "path": "D:/Milad/Training/FLUX2/eval/face-l1-comparison/inputs/8db1b63f69d00cba/082-077-039_f2k4b_te.safetensors",
+        "size": 7864832,
+        "mtime_ns": 1798209058742811200
+      }
+    },
+    {
+      "case_id": "086-081-007",
+      "identity_id": "081",
+      "garment_id": "007",
+      "face": {
+        "image_path": "D:/Milad/Training/FLUX2/data/prepared-768x1024-female/images/target/086-081-007.png",
+        "sha256": "b78237459fe5d22009625096c579756b8b6dc6e0bd3fafd86034317aed95a364",
+        "size": [
+          768,
+          1024
+        ],
+        "box": [
+          298,
+          26,
+          449,
+          177
+        ],
+        "confidence": 0.9323,
+        "candidates": 1
+      },
+      "latents": {
+        "path": "D:/Milad/Training/FLUX2/eval/face-l1-comparison/inputs/8db1b63f69d00cba/086-081-007_0768x1024_f2k4b.safetensors",
+        "size": 4719000,
+        "mtime_ns": 1798209042323392100
+      },
+      "text": {
+        "path": "D:/Milad/Training/FLUX2/eval/face-l1-comparison/inputs/8db1b63f69d00cba/086-081-007_f2k4b_te.safetensors",
+        "size": 7864832,
+        "mtime_ns": 1798209058869311300
+      }
+    },
+    {
+      "case_id": "087-081-015",
+      "identity_id": "081",
+      "garment_id": "015",
+      "face": {
+        "image_path": "D:/Milad/Training/FLUX2/data/prepared-768x1024-female/images/target/087-081-015.png",
+        "sha256": "3a432f0faad1c899222043684776c04013adf87af131857de14eb5c29d1a7edd",
+        "size": [
+          768,
+          1024
+        ],
+        "box": [
+          297,
+          26,
+          446,
+          175
+        ],
+        "confidence": 0.9348,
+        "candidates": 1
+      },
+      "latents": {
+        "path": "D:/Milad/Training/FLUX2/eval/face-l1-comparison/inputs/8db1b63f69d00cba/087-081-015_0768x1024_f2k4b.safetensors",
+        "size": 4719000,
+        "mtime_ns": 1798209043285036100
+      },
+      "text": {
+        "path": "D:/Milad/Training/FLUX2/eval/face-l1-comparison/inputs/8db1b63f69d00cba/087-081-015_f2k4b_te.safetensors",
+        "size": 7864832,
+        "mtime_ns": 1798209058996311200
+      }
+    },
+    {
+      "case_id": "088-081-064",
+      "identity_id": "081",
+      "garment_id": "064",
+      "face": {
+        "image_path": "D:/Milad/Training/FLUX2/data/prepared-768x1024-female/images/target/088-081-064.png",
+        "sha256": "6b76c84d9a0fc17c29d7043ea46f2126527298e0cdfdaab4afbb99f80bb3c3db",
+        "size": [
+          768,
+          1024
+        ],
+        "box": [
+          297,
+          26,
+          446,
+          175
+        ],
+        "confidence": 0.9348,
+        "candidates": 1
+      },
+      "latents": {
+        "path": "D:/Milad/Training/FLUX2/eval/face-l1-comparison/inputs/8db1b63f69d00cba/088-081-064_0768x1024_f2k4b.safetensors",
+        "size": 4719000,
+        "mtime_ns": 1798209044346379600
+      },
+      "text": {
+        "path": "D:/Milad/Training/FLUX2/eval/face-l1-comparison/inputs/8db1b63f69d00cba/088-081-064_f2k4b_te.safetensors",
+        "size": 7864832,
+        "mtime_ns": 1798209059122812500
+      }
+    },
+    {
+      "case_id": "097-030-021",
+      "identity_id": "030",
+      "garment_id": "021",
+      "face": {
+        "image_path": "D:/Milad/Training/FLUX2/data/prepared-768x1024-female/images/target/097-030-021.png",
+        "sha256": "5a826c605dd56d4318ae5d660486b9bc1cc0246f06f032b4a1bf234fbeb9c5f0",
+        "size": [
+          768,
+          1024
+        ],
+        "box": [
+          310,
+          40,
+          440,
+          170
+        ],
+        "confidence": 0.9412,
+        "candidates": 1
+      },
+      "latents": {
+        "path": "D:/Milad/Training/FLUX2/eval/face-l1-comparison/inputs/8db1b63f69d00cba/097-030-021_0768x1024_f2k4b.safetensors",
+        "size": 4719000,
+        "mtime_ns": 1798209045308624000
+      },
+      "text": {
+        "path": "D:/Milad/Training/FLUX2/eval/face-l1-comparison/inputs/8db1b63f69d00cba/097-030-021_f2k4b_te.safetensors",
+        "size": 7864832,
+        "mtime_ns": 1798209059249317000
+      }
+    }
+  ]
+}

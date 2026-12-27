@@ -1,0 +1,11 @@
+[[datasets]]
+image_jsonl_file = "D:/Milad/Training/FLUX2/data/prepared-768x1024/train.jsonl"
+cache_directory = "D:/Milad/Training/FLUX2/data/prepared-768x1024/cache/train"
+control_resolution = [ 768, 1024,]
+no_resize_control = true
+
+[general]
+resolution = [ 768, 1024,]
+batch_size = 1
+num_repeats = 1
+enable_bucket = false

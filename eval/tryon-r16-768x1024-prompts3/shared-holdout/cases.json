@@ -1,0 +1,69 @@
+{
+  "inference_steps": 20,
+  "guidance_scale": 4.0,
+  "resolution": [
+    768,
+    1024
+  ],
+  "lora_multiplier": 1.0,
+  "fp8_scaled": true,
+  "prompt_source": "prompts3 test-index.csv",
+  "cases": [
+    {
+      "case_id": "076-021-050",
+      "identity_id": "021",
+      "garment_id": "050",
+      "unseen_garment": "1",
+      "seed": "42076",
+      "source_target": "D:/Milad/TryOnData/ours-mahalli/outputs/076-021-050.png",
+      "source_person": "D:/Milad/TryOnData/ours-mahalli/persons/021.png",
+      "source_garment": "D:/Milad/TryOnData/ours-mahalli/garments/050.jpg",
+      "image_path": "D:/Milad/Training/FLUX2/data/prepared-768x1024-prompts3/images/target/076-021-050.png",
+      "control_path_0": "D:/Milad/Training/FLUX2/data/prepared-768x1024-prompts3/images/person/021.png",
+      "control_path_1": "D:/Milad/Training/FLUX2/data/prepared-768x1024-prompts3/images/garment/050.png",
+      "caption": "Dress the woman in image 1 in the traditional outfit from image 2. Give the dress a slightly puffy silhouette from the waist down. Keep her hair fully covered with a hijab, her arms covered to the wrists, and her legs covered to the ankles. Preserve her face, pose, and background."
+    },
+    {
+      "case_id": "081-077-056",
+      "identity_id": "077",
+      "garment_id": "056",
+      "unseen_garment": "1",
+      "seed": "42081",
+      "source_target": "D:/Milad/TryOnData/ours-mahalli/outputs/081-077-056.png",
+      "source_person": "D:/Milad/TryOnData/ours-mahalli/persons/077.png",
+      "source_garment": "D:/Milad/TryOnData/ours-mahalli/garments/056.jpg",
+      "image_path": "D:/Milad/Training/FLUX2/data/prepared-768x1024-prompts3/images/target/081-077-056.png",
+      "control_path_0": "D:/Milad/Training/FLUX2/data/prepared-768x1024-prompts3/images/person/077.png",
+      "control_path_1": "D:/Milad/Training/FLUX2/data/prepared-768x1024-prompts3/images/garment/056.png",
+      "caption": "Dress the woman in image 1 in the traditional outfit from image 2. Keep her hair fully covered with a hijab, her arms covered to the wrists, and her legs covered to the ankles. Preserve her face, pose, and background."
+    },
+    {
+      "case_id": "082-077-039",
+      "identity_id": "077",
+      "garment_id": "039",
+      "unseen_garment": "1",
+      "seed": "42082",
+      "source_target": "D:/Milad/TryOnData/ours-mahalli/outputs/082-077-039.png",
+      "source_person": "D:/Milad/TryOnData/ours-mahalli/persons/077.png",
+      "source_garment": "D:/Milad/TryOnData/ours-mahalli/garments/039.jpg",
+      "image_path": "D:/Milad/Training/FLUX2/data/prepared-768x1024-prompts3/images/target/082-077-039.png",
+      "control_path_0": "D:/Milad/Training/FLUX2/data/prepared-768x1024-prompts3/images/person/077.png",
+      "control_path_1": "D:/Milad/Training/FLUX2/data/prepared-768x1024-prompts3/images/garment/039.png",
+      "caption": "Dress the woman in image 1 in the traditional outfit from image 2. Give the dress a slightly puffy silhouette from the waist down. Keep her hair fully covered with a hijab, her arms covered to the wrists, and her legs covered to the ankles. Preserve her face, pose, and background."
+    },
+    {
+      "case_id": "138-099-085",
+      "identity_id": "099",
+      "garment_id": "085",
+      "unseen_garment": "1",
+      "seed": "42138",
+      "source_target": "D:/Milad/TryOnData/ours-mahalli/outputs/138-099-085.png",
+      "source_person": "D:/Milad/TryOnData/ours-mahalli/persons/099.png",
+      "source_garment": "D:/Milad/TryOnData/ours-mahalli/garments/085.png",
+      "image_path": "D:/Milad/Training/FLUX2/data/prepared-768x1024-prompts3/images/target/138-099-085.png",
+      "control_path_0": "D:/Milad/Training/FLUX2/data/prepared-768x1024-prompts3/images/person/099.png",
+      "control_path_1": "D:/Milad/Training/FLUX2/data/prepared-768x1024-prompts3/images/garment/085.png",
+      "caption": "Dress the woman in image 1 in the traditional outfit from image 2. Give the dress a slightly puffy silhouette from the waist down. Keep her hair fully covered with a hijab, her arms covered to the wrists, and her legs covered to the ankles. Preserve her face, pose, and background."
+    }
+  ]
+}
