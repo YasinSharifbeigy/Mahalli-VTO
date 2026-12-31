@@ -45,6 +45,8 @@ __pycache__/
 !/eval/tryon-r16-768x1024-female/test-metrics/comparison.jpg
 !/eval/tryon-r16-768x1024-female-face-l1/test-metrics/comparison.jpg
 !/eval/tryon-r16-768x1024-female-face-l1/test-metrics/face-crops-comparison.jpg
+!/eval/tryon-r16-768x1024-female-face-l1-arcface/test-metrics/arcface-body-sample-grid.jpg
+!/eval/tryon-r16-768x1024-female-face-l1-arcface/test-metrics/arcface-face-sample-grid.jpg
 !/eval/tryon-r16-768x1024-prompts3/preview-metrics/comparison.jpg
 !/eval/tryon-r16-768x1024-prompts3/shared-holdout/comparison.jpg
 
@@ -61,3 +63,15 @@ __pycache__/
 /Windows-Codex-chat.md
 Thumbs.db
 Desktop.ini
+
+# Comparison sheets and the render log linked from sections 8-12 of the report
+!/eval/s1-distilled-klein/run.log
+!/eval/s1-distilled-klein/s1-distilled-comparison.jpg
+!/eval/s1-distilled-klein/s1-distilled-faces.jpg
+!/eval/s2-averaging/s2-comparison.jpg
+!/eval/s3-robes/s3-distilled.jpg
+!/eval/s3-robes/s3-face-l1.jpg
+!/eval/s4-overfit/s4-comparison.jpg
+!/eval/s4-overfit/s4-long-faces.jpg
+!/eval/s4-overfit/s4-long-full.jpg
+!/eval/s4-overfit/s4-strength-pants.jpg

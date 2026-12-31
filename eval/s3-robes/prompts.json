@@ -1,0 +1,18 @@
+{
+ "088-081-064": {
+  "old": "Dress the woman in image 1 in the traditional outfit from image 2. Give the dress a slightly puffy silhouette from the waist down. Keep her hair fully covered with a hijab, her arms covered to the wrists, and her legs covered to the ankles. Preserve her face, pose, and background.",
+  "new": "Dress the woman in image 1 in the outfit and pants from image 2. Drape the wide, full-length chador over her head. Keep her arms, chest, and legs modestly covered. Keep her face, pose, and background."
+ },
+ "016-042-064": {
+  "old": "Dress the woman in image 1 in the traditional outfit from image 2. Give the dress a slightly puffy silhouette from the waist down. Keep her hair fully covered with a hijab, her arms covered to the wrists, and her legs covered to the ankles. Preserve her face, pose, and background.",
+  "new": "Dress the woman in image 1 in the outfit and pants from image 2 with a matching headscarf. Drape the wide, full-length chador over her head. Keep her arms, chest, and legs modestly covered. Keep her face, pose, and background."
+ },
+ "018-042-042": {
+  "old": "Dress the woman in image 1 in the traditional outfit from image 2. Give the dress a slightly puffy silhouette from the waist down. Keep her hair fully covered with a hijab, her arms covered to the wrists, and her legs covered to the ankles. Preserve her face, pose, and background.",
+  "new": "Dress the woman in image 1 in the outfit and pants from image 2 with a matching headscarf. Drape the long chador over her shoulder, down to the ankles. Keep her arms, chest, and legs modestly covered. Keep her face, pose, and background."
+ },
+ "082-077-039": {
+  "old": "Dress the woman in image 1 in the traditional outfit from image 2. Give the dress a slightly puffy silhouette from the waist down. Keep her hair fully covered with a hijab, her arms covered to the wrists, and her legs covered to the ankles. Preserve her face, pose, and background.",
+  "new": "Dress the woman in image 1 in the outfit and pants from image 2. Drape the long chador over her shoulder, down to the ankles. Keep her arms, chest, and legs modestly covered. Keep her headwear, face, pose, and background."
+ }
+}

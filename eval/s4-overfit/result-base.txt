@@ -1,0 +1,10 @@
+case          model       vs input vs target  target vs input  face
+054-068-034   distilled      0.529     0.498            0.729  FAIL
+054-068-034   base           0.472     0.441            0.729  FAIL
+004-001-044   distilled      0.682     0.599            0.789  FAIL
+004-001-044   base           0.678     0.607            0.789  FAIL
+071-017-024   distilled      0.642     0.601            0.748  FAIL
+071-017-024   base           0.718     0.651            0.748  FAIL
+103-084-066   distilled      0.849     0.776            0.904  FAIL
+103-084-066   base           0.897     0.806            0.904  PASS
+Faces passed: distilled 0 of 4, base 1 of 4.

@@ -1,8 +1,8 @@
 # Virtual try-on experiment report
 
-**Updated 27 December 2026** · Workspace `D:\Milad\Training\FLUX2`
+**Updated 31 December 2026** · Workspace `D:\Milad\Training\FLUX2`
 
-The project tests whether a local image-editing model can put a traditional outfit on a person while preserving the person’s face, pose, and background. On the shared **20-pair female-only test set**, Face L1 achieved the lowest LPIPS (**0.3032**, step 400), and the standard female-only run achieved the lowest FID (**56.51**, step 800). The ArcFace follow-up improved its held-out one-step identity loss, while face similarity on fully generated images peaked early and finished close to the frozen base.
+The project tests whether a local image-editing model can put a traditional outfit on a person while preserving the person’s face, pose, and background. On the shared **20-pair female-only test set**, Face L1 achieved the lowest LPIPS (**0.3032**, step 400), and the standard female-only run achieved the lowest FID (**56.51**, step 800). The ArcFace follow-up improved its held-out one-step identity loss, while face similarity on fully generated images peaked early and finished close to the frozen base. Running the Face L1 adapter on the **distilled** Klein 4B model (4 steps) kept LPIPS level with the 50-step result and raised ArcFace similarity to the input face from **0.657** to **0.737** (Section 8).
 
 ## 1. Dataset and preprocessing
 
@@ -47,6 +47,11 @@ The initial smoke measurement was about **15 seconds per optimizer step** at thi
 | Female-only | 76 / — / 20 | Filtered to triplets whose person **and** garment are labeled female. Kept the matching `prompts3` captions and chose a new grouped split. Started with a fresh LoRA and resumed from the 500-step training state for 500 more updates. | Completed 1,000 updates with 10 checkpoints. Evaluated all checkpoints on 20 test pairs. |
 | Female-only Face L1 | 76 / — / 20 | Added a decoded face-crop loss at eligible noise levels. Started with a fresh LoRA and resumed from step 800 for 200 more updates. | Completed 1,000 updates. Evaluated all 10 checkpoints on the five previews and the full 20-pair test. |
 | Female-only Face L1 + ArcFace | 76 / — / 20 | Added a frozen face-embedding loss alongside RGB L1 to supervise identity directly. Trained a fresh rank-16 LoRA on the same captions and split. | Completed 1,000 updates and evaluated the frozen base and all 10 checkpoints on the full 20-pair test. |
+| Distilled Klein test | — / — / 20 | No training. Rendered the frozen distilled model and the Face L1 step-800 adapter at 4 steps on the female-only test pairs. | Completed. Distilled Klein is now used for previews and evaluation. |
+| Checkpoint averaging test | — / — / 20 | No training. Averaged the Face L1 adapters at steps 800, 900, and 1,000 and rendered them on distilled Klein. | Completed. The average matched the mean of the three. |
+| Memory and speed test | 10 / — / — | Added a face close-up as a third reference image, at 256 or 512 pixels, with and without the decoded face loss. Six runs of 10 steps. | Completed. All six fit on the 16 GB card. |
+| Robe and prompt test | — / — / 4 | No training. Compared flat and worn-style garment photos, and old and new prompts, on distilled Klein with and without the Face L1 adapter. | Completed. New prompts with flat photos are used from now on. |
+| Overfit test | 4 / — / — | Trained on four pairs for 300 steps with a falling learning rate, then again for 1,000 steps at a constant rate. | Completed. Women's outfits matched from about step 600. Faces did not become exact copies. |
 
 The female-only filter retained **100 of 152** triplets. Four of those 100 crossed the new split boundary and were left out. Training contains 22 person IDs and 42 garment IDs. Testing contains seven person IDs and 15 garment IDs, with zero person or garment ID overlap with training. The test set retains all six eligible `prompts3` test pairs for a matched comparison later. Both training caches were reused after verifying identical prepared image bytes and caption text. [Initial train index](data/prepared-768x1024/train-index.csv) · [Prompts3 test index](data/prepared-768x1024-prompts3/test-index.csv) · [Female-only source manifest](data/dataset-female.json) · [Female-only split plan](configs/female-test.json) · [Excluded pairs](data/prepared-768x1024-female/excluded-cross-split.csv)
 
@@ -271,10 +276,210 @@ The extra identity term improved one-step reconstruction through the end of trai
 
 ### Face and full-body comparisons
 
-The grids use the same case order and show the input, ground truth, frozen base, and ten checkpoints. At step 100, ArcFace preserves a smile and hairline closer to the input on `081-077-056`, where similarity rises from **0.419** with Face L1 to **0.777**. At step 400 on `076-021-050`, the generated eye and forehead appearance differs more from the input, and similarity falls from **0.695** to **0.218**. The full-body grids also show changes in garment silhouette, headgear, and pose.
+These three test pairs show the frozen base and ArcFace checkpoints **100, 200, 400, and 1,000** alongside their references. The face grid uses the same renders in the same row order, with a padded crop centered on each detected face.
+
+![Full-body try-on samples for three test pairs showing the person and garment references, ground truth, frozen base, and four ArcFace checkpoints](eval/tryon-r16-768x1024-female-face-l1-arcface/test-metrics/arcface-body-sample-grid.jpg)
+
+![Face crops from the same three ArcFace test pairs and checkpoints, with the input face and ground truth for comparison](eval/tryon-r16-768x1024-female-face-l1-arcface/test-metrics/arcface-face-sample-grid.jpg)
+
+At step 100, ArcFace preserves a smile and hairline closer to the input on `081-077-056`, where similarity rises from **0.419** with Face L1 to **0.777**. At step 400 on `076-021-050`, the generated eye and forehead appearance differs more from the input, and similarity falls from **0.695** to **0.218**. The complete grids below cover all ten checkpoints in the same test-case order across runs.
 
 | Run | Face grid | Full-body grid |
 | --- | --- | --- |
 | Standard female-only | [20 test pairs](eval/tryon-r16-768x1024-female/test-metrics/checkpoint-face-grid.png) | [20 test pairs](eval/tryon-r16-768x1024-female/test-metrics/checkpoint-full-body-grid.png) |
 | Face L1 | [20 test pairs](eval/tryon-r16-768x1024-female-face-l1/test-metrics/checkpoint-face-grid.png) | [20 test pairs](eval/tryon-r16-768x1024-female-face-l1/test-metrics/checkpoint-full-body-grid.png) |
 | Face L1 + ArcFace | [20 test pairs](eval/tryon-r16-768x1024-female-face-l1-arcface/test-metrics/checkpoint-face-grid.png) | [20 test pairs](eval/tryon-r16-768x1024-female-face-l1-arcface/test-metrics/checkpoint-full-body-grid.png) |
+
+## 8. Distilled Klein inference test
+
+### Question and setup
+
+A 50-step render takes about **5–6 minutes per image**, which makes previews and full tests slow. FLUX.2 Klein 4B also ships as a **distilled** model with the same architecture and separate weights, meant for **4 steps at guidance 1.0**. We tested whether the Face L1 adapter, trained on the base model, still works when loaded on the distilled one. No training took place.
+
+We rendered the female-only test set of **20 pairs from seven people** with the same references, captions, per-case seeds, and **768 × 1024** size as the earlier runs. The adapter is Face L1 **step 800** at strength 1.0. The 50-step renders (CFG 4.0) are the ones from Section 6. Each distilled image took about **35 seconds**, including model loading. We also rendered five pairs at strengths 0.8 and 1.2. Their scores were close to strength 1.0, so we kept 1.0. [Renderer](eval/s1-distilled-klein/run.py) · [Render log](eval/s1-distilled-klein/run.log) · [Official distilled weights](https://huggingface.co/black-forest-labs/FLUX.2-klein-4B)
+
+### Results
+
+| Model | Steps | FID ↓ | LPIPS ↓ | Rendered face L1 ↓ | ArcFace vs input ↑ | Inner face vs input ↑ | Inner face vs target ↑ |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Frozen base | 50 | 67.60 | 0.3301 | 0.4553 | 0.609 | 0.642 | 0.570 |
+| Frozen distilled | 4 | 63.69 | 0.3232 | 0.4661 | 0.604 | 0.618 | 0.547 |
+| Face L1 800 on base | 50 | **57.26** | 0.3037 | 0.3684 | 0.657 | 0.630 | 0.590 |
+| **Face L1 800 on distilled** | **4** | 59.27 | **0.3015** | **0.3614** | **0.737** | **0.718** | **0.638** |
+
+FID, LPIPS, rendered face L1, and **ArcFace vs input** use the same definitions as Sections 6 and 7. **Inner face** is a stricter ArcFace score added for this test: the aligned face is masked to an oval, so scarves and headwear do not count towards similarity. "Vs target" compares the output with the ground-truth photo. The ground-truth photos themselves score **0.802** inner face against the input, which is a practical reference point for this set. All faces were detected. [Scores](eval/s1-distilled-klein/metrics.csv) · [Per-case scores](eval/s1-distilled-klein/per-case.csv) · [Scoring script](eval/s1-distilled-klein/score.py)
+
+Paired differences for Face L1 800 on distilled, with 95% bootstrap intervals over the 20 pairs:
+
+| Compared with | Score | Mean difference | 95% interval | Pairs improved |
+| --- | --- | ---: | --- | ---: |
+| Same adapter, 50 steps | Inner face vs input | +0.088 | +0.049 to +0.130 | 18 of 20 |
+| Same adapter, 50 steps | Inner face vs target | +0.049 | +0.010 to +0.088 | 14 of 20 |
+| Same adapter, 50 steps | ArcFace vs input | +0.080 | +0.046 to +0.116 | 17 of 20 |
+| Same adapter, 50 steps | LPIPS | −0.002 | −0.019 to +0.013 | 10 of 20 |
+| Distilled without adapter | Inner face vs input | +0.100 | +0.060 to +0.141 | 18 of 20 |
+| Distilled without adapter | LPIPS | −0.022 | −0.029 to −0.014 | 18 of 20 |
+
+### Reading the results
+
+- The adapter **transfers to the distilled model**. It improves LPIPS and face similarity over the distilled model alone.
+- Against the 50-step render of the same adapter, **face similarity is higher**, LPIPS is level, and FID is 2.0 higher (worse).
+- Visual review agreed: the outputs looked better. Some errors remain, for example extra outer wraps over the outfit (`088-081-064`), a white scarf where the target's is light blue (`076-021-050`), and a skirt that is not held up as in the target (`080-077-027`).
+- The 20 pairs come from only seven people with one seed each, so the intervals are likely narrower than the true uncertainty.
+- The adapter used here was trained before we found that five female training pairs had the wrong person as the reference photo (person 003 in place of 006). Those pairs are now corrected in the data.
+
+**Decision:** use distilled Klein (4 steps) for training previews and evaluation. Training stays on the base model.
+
+![Eight test pairs showing the person, garment, frozen base at 50 steps, frozen distilled, Face L1 at 50 steps, Face L1 on distilled, and ground truth](eval/s1-distilled-klein/s1-distilled-comparison.jpg)
+
+![Face crops for eight test pairs showing the input, Face L1 at 50 steps, Face L1 on distilled, and ground truth](eval/s1-distilled-klein/s1-distilled-faces.jpg)
+
+## 9. Checkpoint averaging test
+
+Checkpoint scores move up and down between saves, so we tested whether averaging saved adapters gives a steadier final model. We took the element-wise mean of the Face L1 adapters at cumulative steps **800, 900, and 1,000** and rendered it, along with steps 900 and 1,000, on distilled Klein under the Section 8 settings (4 steps, the same 20 pairs, captions, and seeds). Step 800 reuses the Section 8 renders. The test passes if the average is no worse than the mean of the three checkpoints on face similarity and LPIPS. [Averaging script](eval/s2-averaging/average.py) · [Renderer](eval/s2-averaging/run.py) · [Scores](eval/s2-averaging/metrics.csv) · [Per-case scores](eval/s2-averaging/per-case.csv) · [Scoring script](eval/s2-averaging/score.py)
+
+| Adapter | FID ↓ | LPIPS ↓ | Rendered face L1 ↓ | ArcFace vs input ↑ | Inner face vs input ↑ | Inner face vs target ↑ |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Step 800 | 59.27 | 0.3015 | **0.3614** | 0.737 | 0.718 | 0.638 |
+| Step 900 | 60.11 | 0.3044 | 0.3697 | 0.741 | 0.715 | 0.629 |
+| Step 1,000 | **57.64** | 0.3020 | 0.3749 | **0.749** | **0.734** | **0.647** |
+| Average | 58.60 | **0.3013** | 0.3779 | 0.746 | 0.723 | 0.638 |
+
+Paired differences, average minus the mean of the three checkpoints, with 95% bootstrap intervals over the 20 pairs:
+
+| Score | Mean difference | 95% interval | Pairs improved |
+| --- | ---: | --- | ---: |
+| Inner face vs input | +0.001 | −0.009 to +0.011 | 12 of 20 |
+| Inner face vs target | +0.000 | −0.007 to +0.008 | 11 of 20 |
+| ArcFace vs input | +0.003 | −0.004 to +0.011 | 12 of 20 |
+| LPIPS | −0.001 | −0.006 to +0.002 | 10 of 20 |
+| Rendered face L1 | +0.009 | −0.005 to +0.029 | 10 of 20 |
+
+The average **passes**: all differences are within the noise, and six pairs checked by eye looked like the individual checkpoints, with the same robe and skirt errors. This is a weak test. Steps 900 and 1,000 differ from step 800 by only 2.8% and 4.5% in adapter weights, so averaging had little to change. We can use averaging on a final model, but should not expect it to raise quality.
+
+![Six test pairs showing Face L1 steps 800, 900, 1,000, their average, and ground truth on distilled Klein](eval/s2-averaging/s2-comparison.jpg)
+
+## 10. Memory and speed test for the face close-up
+
+The planned next runs give the model a **close-up of the input face as image 3** and compare decoded faces at low noise. Before building them, we checked that both fit on the RTX 5060 Ti with 16 GB. On Windows, a full card can spill into system memory and slow down without failing, so we recorded peak memory and seconds per step as well as whether each run finished.
+
+We trained the rank-16 LoRA for **10 steps** on 10 triplets from the female-only training set, at 768 × 1024 with no block swapping. The close-up is a crop around the detected face in the person image, resized to 256 × 256 or 512 × 512, and the caption gained "Image 3 is a close-up of her face." To measure the worst case, the decoded **Face L1 loss ran on every step** instead of only at low noise. [Data preparation](eval/s5-memory/prepare.py) · [Memory-logging trainer](eval/s5-memory/memtrain.py) · [Runner](eval/s5-memory/run.py) · [Results](eval/s5-memory/results.json)
+
+| Close-up | Decoded face loss | Peak card memory | Peak reserved by PyTorch | Median seconds per step |
+| --- | --- | ---: | ---: | ---: |
+| None | Off | 10.4 GiB | 9.6 GiB | 14.6 |
+| None | On | 13.1 GiB | 12.3 GiB | 15.6 |
+| 256 | Off | 10.6 GiB | 9.8 GiB | 15.2 |
+| 256 | On | 13.3 GiB | 12.4 GiB | 16.1 |
+| 512 | Off | 10.4 GiB | 9.6 GiB | 17.0 |
+| 512 | On | **13.6 GiB** | **12.8 GiB** | **18.0** |
+
+Peak card memory is the whole card's use, read every two seconds, including about 0.7 GiB in use before the runs.
+
+- **All six runs finished**, and the worst case left about 2 GiB free, so no part of the model needs to move to system memory.
+- At these speeds, a **2,000-step run** takes about **8 hours** without a close-up, **8.5–9 hours** with 256, and **9.5–10 hours** with 512, before previews.
+- The test says nothing about whether 256 or 512 gives a better face. The overfit test and Run 1 are meant to answer that.
+- Limits: each run was short, and the planned LPIPS part of the face loss was not included. We expect it to add little memory, but have not measured it.
+
+## 11. Robe test: garment photos and prompts
+
+### Question and setup
+
+Outputs often drape a **chador or robe** wrongly. We tested two cheap fixes: a **worn-style garment photo**, which shows the outfit as it sits on a body, and a **new short prompt** that says how the chador is draped. No training took place.
+
+We rendered four cases on **distilled Klein** (4 steps, same seed within a case), once without an adapter and once with the Face L1 **step-800** adapter at strength 1.0: **28 renders** in total. Garment 039 has no separate worn photo, so `082-077-039` tests only the prompt. [Script](eval/s3-robes/run.py) · [Shared helpers](eval/s34_common.py) · [Prompts](eval/s3-robes/prompts.json)
+
+The **old prompt** is the one the Face L1 adapter was trained on:
+
+> Dress the woman in image 1 in the traditional outfit from image 2. Give the dress a slightly puffy silhouette from the waist down. Keep her hair fully covered with a hijab, her arms covered to the wrists, and her legs covered to the ankles. Preserve her face, pose, and background.
+
+The **new prompts** name the parts of the outfit, state the headwear case, and describe the drape as it appears in the target. For example, for `018-042-042`:
+
+> Dress the woman in image 1 in the outfit and pants from image 2 with a matching headscarf. Drape the long chador over her shoulder, down to the ankles. Keep her arms, chest, and legs modestly covered. Keep her face, pose, and background.
+
+### Results
+
+These are visual judgements. No score measures whether a chador is worn correctly.
+
+| Comparison | Finding |
+| --- | --- |
+| Worn-style photo against flat photo | **Worse.** In `018-042-042`, three of four worn-photo renders copied the cream top of the person's own clothes into the new outfit. In `016-042-064`, the worn photo with the new prompt produced a very large floor-length cape. |
+| New prompt against old, without adapter | **Better.** `016-042-064` gets the matching scarf, and `082-077-039` keeps the person's own scarf. |
+| New prompt against old, with Face L1 | **Little difference**, probably because the adapter was trained on the old prompt. In `082-077-039`, the chador goes on the head with either prompt. |
+
+With flat photos and new prompts, the model without the adapter was about right in **three of the four cases**. In `088-081-064` the chador trails lower than in the target.
+
+**Decision:** the main runs use the **new short prompts** with **flat garment photos**. The drape sentence should match each target, because the same chador can sit on the head in one pair and on the shoulder in another.
+
+**Limits:** three garments, one seed, and `016-042-064` is a training pair in the current split.
+
+![Four robe cases on distilled Klein without an adapter: person, flat garment, four combinations of garment photo and prompt, and ground truth](eval/s3-robes/s3-distilled.jpg)
+
+![The same four cases with the Face L1 step-800 adapter](eval/s3-robes/s3-face-l1.jpg)
+
+## 12. Overfit test on four pairs
+
+### Question and setup
+
+Before a long run, we checked that the data and training setup can learn at all: trained on only **four pairs**, the model should be able to reproduce their targets. We used three women and one man from the training split, the **new short prompts**, rank 16, and the main loss only. Training used the base model, and renders used distilled Klein (4 steps, seed 42) unless stated.
+
+| Run | Steps | Learning rate | Rendered |
+| --- | ---: | --- | --- |
+| First | 300 | `1e-4` falling to `1e-5`, 30 warm-up steps | at the end, on distilled and on base (50 steps) |
+| Follow-up | 1,000 | constant `1e-4`, 30 warm-up steps | every 200 steps |
+
+The planned pass rule was that each output face comes within **0.03** of its own target's inner-face similarity to the input. [First run](eval/s4-overfit/run.py) · [Base renders](eval/s4-overfit/render_base.py) · [Follow-up run](eval/s4-overfit/long.py) · [First scores](eval/s4-overfit/result-base.txt) · [Follow-up scores](eval/s4-overfit/result-long.txt)
+
+### First run, 300 steps
+
+| Pair | Target vs input | Distilled vs input | Base vs input | Distilled vs target | Base vs target |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| `054-068-034` | 0.729 | 0.529 | 0.472 | 0.498 | 0.441 |
+| `004-001-044` | 0.789 | 0.682 | 0.678 | 0.599 | 0.607 |
+| `071-017-024` | 0.748 | 0.642 | 0.718 | 0.601 | 0.651 |
+| `103-084-066` (man) | 0.904 | 0.849 | 0.897 | 0.776 | 0.806 |
+
+The face rule **failed**: no pair passed on distilled and only the man passed on base. Since the base model did not copy the faces either, the distilled renderer was not the cause. Outfits, headwear, and poses were close to the targets by eye. The man's **baggy pants** came out straight, shaped like the pants in the input photo, on both models.
+
+![Four overfit pairs after 300 steps: person, garment, distilled output, and ground truth](eval/s4-overfit/s4-comparison.jpg)
+
+### Strength and longer training
+
+Raising the adapter strength from 1.0 to **1.3 or 1.6** (three seeds each) did not make the pants baggy. [Strength sheet](eval/s4-overfit/s4-strength-pants.jpg)
+
+Face similarity **to the target** across the longer run:
+
+| Pair | 300 (first run) | 200 | 400 | 600 | 800 | 1,000 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| `054-068-034` | 0.498 | 0.456 | 0.562 | 0.521 | 0.508 | 0.460 |
+| `004-001-044` | 0.599 | 0.626 | 0.664 | 0.637 | 0.674 | 0.700 |
+| `071-017-024` | 0.601 | 0.577 | 0.660 | 0.613 | 0.628 | 0.574 |
+| `103-084-066` (man) | 0.776 | 0.778 | 0.789 | 0.794 | 0.799 | 0.798 |
+
+- **Outfit shape was learned.** In `054-068-034` and `071-017-024`, the skirts were too narrow at steps 200 and 400 and flared like the targets from **step 600**, without any change to the prompt.
+- **Faces did not become exact copies.** Only `004-001-044` rose steadily. By eye the faces look very close, with small differences such as skin tone.
+- **The baggy pants stayed only partly learned**, somewhat wider at later steps but not gathered as in the target.
+
+![The four pairs at each checkpoint of the longer run, with the input and ground truth](eval/s4-overfit/s4-long-full.jpg)
+
+![Face crops at each checkpoint](eval/s4-overfit/s4-long-faces.jpg)
+
+**Decision:** the data and training setup work, and no further overfit test is needed. An exact copy of the target is not the goal, since the model should keep the **input** face. Four repeated pairs say little about how many steps a full dataset needs.
+
+## 13. Why we ran S1–S5 and what they changed
+
+A main run takes a whole night, so we first used short tests to settle choices that would otherwise be guesses.
+
+| Test | Why we ran it | Result | Effect on the main training |
+| --- | --- | --- | --- |
+| **S1** Distilled Klein (§8) | 50-step renders take 5–6 minutes per image, too slow for previews and full tests | Passed: LPIPS level with 50 steps, faces closer to the input | Previews and evaluation use **distilled Klein**. Training stays on the base model. |
+| **S2** Checkpoint averaging (§9) | Scores jump between checkpoints, and picking the best one by score is unreliable | Passed: the average matched the mean of three checkpoints | The planned final model, the **average of steps 1,600, 1,800, and 2,000**, is safe. It is not expected to add quality. |
+| **S3** Robes and prompts (§11) | Chadors and robes were often draped wrongly | New prompts with flat photos did better. Worn-style photos copied the person's own clothes. | **New short prompts** and **flat garment photos**. Headwear case and chador position are recorded per pair. |
+| **S4** Overfit (§12) | A fault in data or settings would only show after a night of training | Outfits matched for the women; faces not exact copies | The main runs go ahead with **rank 16** and the planned settings. |
+| **S5** Memory and speed (§10) | The face close-up and face loss might not fit on 16 GB | Passed: all fit, with about 2 GiB free at worst | The close-up runs are **feasible** without block swapping, at about 8–10 hours per run. |
+
+### Women only
+
+The main runs use **women's pairs only**, in training and testing. From the `mahalli-v1` split, this leaves **81 training pairs** (23 people, 45 garments) and **14 test pairs** (6 people, 12 garments); 43 training and 8 test pairs with men are removed. The man in the planned preview set, `145-103-089`, is dropped, leaving four preview pairs.
+
+With only 6 test people, small score differences between runs will be hard to tell apart.

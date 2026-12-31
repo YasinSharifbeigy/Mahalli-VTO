@@ -1,0 +1,11 @@
+[[datasets]]
+image_jsonl_file = "D:/Milad/Training/FLUX2/eval/s5-memory/data-256/train.jsonl"
+cache_directory = "D:/Milad/Training/FLUX2/eval/s5-memory/data-256/cache"
+control_resolution = [ 768, 1024,]
+no_resize_control = true
+
+[general]
+resolution = [ 768, 1024,]
+batch_size = 1
+num_repeats = 1
+enable_bucket = false

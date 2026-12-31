@@ -78,7 +78,12 @@ The manifest uses the corrected target filenames below. Both files match the per
 
 | Previous filename | Current filename |
 | --- | --- |
-| `059-106-081.png` | `101-106-081.png` |
+| `059-106-081.png`, `101-106-081.png` | `101-107-081.png` |
+| `011-003-003.png` | `011-006-003.png` |
+| `012-003-004.png`, `012-006-004.png` | `012-006-056.png` |
+| `013-003-005.png` | `013-006-005.png` |
+| `014-003-012.png` | `014-006-012.png` |
+| `015-003-033.png` | `015-006-033.png` |
 | `101-052-025.png` | `059-052-025.png` |
 
 Review the source images and targets for identity, pose, framing, and garment correspondence. In particular, `083-079-009.png`, `118-091-065.png`, and `150-105-084.png` have person and target images with different aspect ratios. Correct any mispaired images in the source manifest before splitting. If different person files show the same person, pass a JSON file to `--identity-aliases`. For example, `{"042": "012"}` groups files `042` and `012` under one identity. Use `--garment-aliases` for duplicate views of the same physical garment.
@@ -97,7 +102,7 @@ Most person and target images are already near 3:4. The script applies EXIF orie
 
 ### Shared split for future comparisons
 
-The shared plan assigns whole person and garment IDs. A triplet goes to test when both IDs are held out and to training when both IDs are assigned to training. A triplet with one held-out ID goes into the exclusion list. The full prepared dataset has **126 train, 22 test, and 4 excluded** triplets. Its test set contains the **20 female-only test pairs** and two men's pairs. The existing female-only view matches the shared plan with **76 train, 20 test, and 4 excluded** triplets. [Shared test plan](configs/shared-test.json) · [Full train index](data/prepared-768x1024-shared/train-index.csv) · [Full test index](data/prepared-768x1024-shared/test-index.csv) · [Cross-split exclusions](data/prepared-768x1024-shared/excluded-cross-split.csv)
+The shared plan assigns whole person and garment IDs. A triplet goes to test when both IDs are held out and to training when both IDs are assigned to training. A triplet with one held-out ID goes into the exclusion list. The full prepared dataset has **125 train, 22 test, and 5 excluded** triplets. Its test set contains the **20 female-only test pairs** and two men's pairs. The existing female-only view matches the shared plan with **76 train, 20 test, and 4 excluded** triplets. [Shared test plan](configs/shared-test.json) · [Full train index](data/prepared-768x1024-shared/train-index.csv) · [Full test index](data/prepared-768x1024-shared/test-index.csv) · [Cross-split exclusions](data/prepared-768x1024-shared/excluded-cross-split.csv)
 
 Use the female-only test index as the common list of cases and prompts when comparing full-data and female-only adapters. The earlier initial and `prompts3` adapters saw some of those pairs during training. Train those variants from the frozen base with the shared split before comparing them on all 20 pairs. The standard female-only and Face L1 adapters already used the matching female-only split. [Common test cases and prompts](data/prepared-768x1024-female/test-index.csv)
 

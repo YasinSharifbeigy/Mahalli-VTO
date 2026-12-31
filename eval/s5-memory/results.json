@@ -1,0 +1,68 @@
+[
+ {
+  "run": "none-noloss",
+  "exit": 0,
+  "minutes": 2.7,
+  "idle_card_mib": 726,
+  "peak_card_mib": 10677,
+  "steps": 10,
+  "peak_allocated_gib": 8.112,
+  "peak_reserved_gib": 9.562,
+  "median_seconds_per_step": 14.63
+ },
+ {
+  "run": "none-loss",
+  "exit": 0,
+  "minutes": 2.8,
+  "idle_card_mib": 726,
+  "peak_card_mib": 13449,
+  "steps": 10,
+  "peak_allocated_gib": 9.934,
+  "peak_reserved_gib": 12.266,
+  "median_seconds_per_step": 15.58
+ },
+ {
+  "run": "256-noloss",
+  "exit": 0,
+  "minutes": 2.8,
+  "idle_card_mib": 726,
+  "peak_card_mib": 10877,
+  "steps": 10,
+  "peak_allocated_gib": 8.209,
+  "peak_reserved_gib": 9.758,
+  "median_seconds_per_step": 15.19
+ },
+ {
+  "run": "256-loss",
+  "exit": 0,
+  "minutes": 2.9,
+  "idle_card_mib": 726,
+  "peak_card_mib": 13633,
+  "steps": 10,
+  "peak_allocated_gib": 9.975,
+  "peak_reserved_gib": 12.445,
+  "median_seconds_per_step": 16.13
+ },
+ {
+  "run": "512-noloss",
+  "exit": 0,
+  "minutes": 3.1,
+  "idle_card_mib": 726,
+  "peak_card_mib": 10693,
+  "steps": 10,
+  "peak_allocated_gib": 8.509,
+  "peak_reserved_gib": 9.578,
+  "median_seconds_per_step": 17.02
+ },
+ {
+  "run": "512-loss",
+  "exit": 0,
+  "minutes": 3.2,
+  "idle_card_mib": 726,
+  "peak_card_mib": 13977,
+  "steps": 10,
+  "peak_allocated_gib": 10.094,
+  "peak_reserved_gib": 12.781,
+  "median_seconds_per_step": 17.95
+ }
+]
